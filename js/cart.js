@@ -152,7 +152,7 @@ class CartManager {
 
     cartItemsContainer.innerHTML = this.cart.map(item => `
       <div class="cart-item">
-        <img src="${item.image}" alt="${item.name}" class="cart-item-thumb">
+        <img src="${item.image}" alt="${item.name}" class="cart-item-thumb" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
         <div class="cart-item-details">
           <div class="cart-item-title">${item.name}</div>
           <div class="cart-item-price">KES ${item.price.toLocaleString()} <span style="font-size:0.75rem; color:var(--text-muted); font-weight:400;">/${item.unit}</span></div>

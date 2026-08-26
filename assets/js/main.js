@@ -136,7 +136,7 @@
 
       container.innerHTML = this.items.map(item => `
         <div class="quote-item-row">
-          <img src="${item.image}" alt="${item.name}">
+          <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="quote-item-details">
             <div class="quote-item-name">${item.name}</div>
             <div class="quote-item-price">KES ${item.price.toLocaleString()} / ${item.unit}</div>
