@@ -860,27 +860,348 @@
       border-color: #F5C542;
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .ctm-hero-banner { aspect-ratio: 16/7; max-height: 320px; }
-      .hide-mobile { display: none !important; }
+    /* ===== MOBILE MENU BUTTON ===== */
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      background: none;
+      border: 1.5px solid rgba(15,27,76,0.18);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      cursor: pointer;
+      color: var(--brand-navy);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
     }
+    .mobile-menu-btn svg { display: block; }
+    .mobile-menu-btn:hover { background: var(--bg-subtle); border-color: var(--brand-navy); }
+
+    /* ===== MOBILE SEARCH TOGGLE ===== */
+    .mobile-search-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      background: none;
+      border: 1.5px solid rgba(15,27,76,0.18);
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--brand-navy);
+      flex-shrink: 0;
+    }
+    .mobile-search-btn:hover { background: var(--bg-subtle); }
+
+    /* ===== NAV DRAWER OVERLAY ===== */
+    .nav-drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .nav-drawer-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ===== NAV DRAWER PANEL ===== */
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: min(320px, 88vw);
+      height: 100%;
+      background: #071526;
+      z-index: 310;
+      display: flex;
+      flex-direction: column;
+      transition: left 0.3s cubic-bezier(0.4,0,0.2,1);
+      overflow-y: auto;
+    }
+    .nav-drawer.open { left: 0; }
+
+    .nav-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.2rem 0.85rem;
+      border-bottom: 2px solid rgba(212,160,23,0.35);
+      background: #09122F;
+    }
+    .nav-drawer-head .drawer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .nav-drawer-head .drawer-logo span {
+      color: var(--brand-gold-light);
+    }
+    .nav-drawer-close {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      line-height: 1;
+    }
+    .nav-drawer-close:hover { background: rgba(255,255,255,0.1); }
+
+    /* Search inside drawer */
+    .nav-drawer-search {
+      padding: 1rem 1.2rem 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-drawer-search-inner {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      padding: 0 0.75rem;
+      gap: 0.5rem;
+    }
+    .nav-drawer-search-inner input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      padding: 0.6rem 0;
+    }
+    .nav-drawer-search-inner input::placeholder { color: rgba(255,255,255,0.4); }
+    .nav-drawer-search-inner svg { color: rgba(255,255,255,0.45); flex-shrink:0; }
+
+    /* Nav links list inside drawer */
+    .nav-drawer-links {
+      flex: 1;
+      padding: 0.75rem 0;
+    }
+    .nav-drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.4rem;
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-drawer-links a:hover,
+    .nav-drawer-links a.active {
+      color: var(--brand-gold-light);
+      background: rgba(212,160,23,0.08);
+      border-left-color: var(--brand-gold);
+    }
+    .nav-drawer-links a.deals-link {
+      color: var(--brand-gold-light);
+      font-size: 1rem;
+    }
+    .nav-drawer-links .drawer-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 0.5rem 1.4rem;
+    }
+    .nav-drawer-links .drawer-section-label {
+      padding: 0.5rem 1.4rem 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Bottom contact strip in drawer */
+    .nav-drawer-footer {
+      padding: 1rem 1.2rem;
+      border-top: 1px solid rgba(212,160,23,0.2);
+      background: #09122F;
+    }
+    .nav-drawer-footer a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+      background: rgba(37,211,102,0.12);
+      color: #25D366;
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+    }
+    .nav-drawer-footer a:hover { background: rgba(37,211,102,0.22); }
+    .nav-drawer-footer .drawer-phone {
+      color: #CBD5E1;
+      font-size: 0.78rem;
+      text-align: center;
+      display: block;
+    }
+    .nav-drawer-footer .drawer-phone strong { color: var(--brand-gold-light); }
+
+    /* ===== RESPONSIVE — TABLET (max 1024px) ===== */
+    @media (max-width: 1024px) {
+      .ctm-hero-banner { aspect-ratio: 16/7; max-height: 320px; }
+      .hero-slide-container { grid-template-columns: 1fr 0.8fr; gap: 1.25rem; padding: 1.5rem 1rem 2rem; }
+    }
+
+    /* ===== RESPONSIVE — TABLET PORTRAIT / LARGE PHONE (max 900px) ===== */
+    @media (max-width: 900px) {
+      .ctm-hero-banner { max-height: 280px; }
+      .hide-mobile { display: none !important; }
+      /* Show hamburger, hide desktop nav */
+      .mobile-menu-btn { display: inline-flex; }
+      .mobile-search-btn { display: inline-flex; }
+      .ctm-cat-nav { display: none; }
+      /* Compact header row */
+      .ctm-header-row {
+        gap: 0.75rem;
+        padding: 0.65rem 0;
+      }
+      /* Search bar hidden in header (search icon used instead) */
+      .ctm-search-block { display: none; }
+      /* Make logo smaller on tablet */
+      .ctm-logo-block img { height: 64px; max-height: 72px; }
+      .ctm-logo-text h1 { font-size: 1.35rem; }
+      .ctm-logo-text span { font-size: 0.68rem; }
+    }
+
+    /* ===== RESPONSIVE — PHONE (max 640px) ===== */
     @media (max-width: 640px) {
-      .ctm-header-row { flex-wrap: wrap; }
-      .ctm-search-block { order: 3; flex: 0 0 100%; }
-      .ctm-hero-banner { aspect-ratio: 4/3; max-height: 260px; }
-      .hero-slide-text h2 { font-size: 1.35rem; }
+      .ctm-header-row { gap: 0.55rem; padding: 0.55rem 0; }
+      .ctm-logo-block img { height: 50px; max-height: 56px; }
+      .ctm-logo-text h1 { font-size: 1.1rem; letter-spacing: -0.01em; }
+      .ctm-logo-text span { display: none; }
+      .ctm-hero-banner { max-height: 220px; }
+      .hero-slide-container {
+        grid-template-columns: 1fr;
+        padding: 1.25rem 1rem 1.5rem;
+        gap: 1rem;
+      }
+      .hero-image-frame { display: none; }
+      .hero-slide-text h2 { font-size: 1.2rem; }
+      .hero-slide-text p { font-size: 0.85rem; margin-bottom: 1rem; }
+      .hero-cta-btn { padding: 0.6rem 1.1rem; font-size: 0.82rem; }
+      .ctm-hero-banner { max-height: none; }
+      /* Cart button compact */
+      .ctm-quote-btn { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+    }
+
+    /* ===== RESPONSIVE — SMALL PHONE (max 400px) ===== */
+    @media (max-width: 400px) {
+      .ctm-logo-text h1 { font-size: 0.95rem; }
+      .ctm-logo-block img { height: 42px; }
+      .ctm-quote-btn { padding: 0.45rem 0.6rem; font-size: 0.78rem; }
+      .mobile-menu-btn { font-size: 0.75rem; padding: 0.4rem 0.55rem; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ===== NAV DRAWER OVERLAY ===== -->
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" onclick="closeNavDrawer()"></div>
+
+  <!-- ===== MOBILE SIDE NAV DRAWER ===== -->
+  <nav class="nav-drawer" id="navDrawer" aria-label="Main navigation">
+    <!-- Drawer Header -->
+    <div class="nav-drawer-head">
+      <div class="drawer-logo">MissPat <span>Tiles & Interiors</span></div>
+      <button class="nav-drawer-close" onclick="closeNavDrawer()" aria-label="Close menu">✕</button>
+    </div>
+
+    <!-- Search inside drawer -->
+    <div class="nav-drawer-search">
+      <div class="nav-drawer-search-inner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search products..." id="drawerSearchInput" autocomplete="off" oninput="runSearch(this.value)">
+      </div>
+    </div>
+
+    <!-- Nav Links -->
+    <div class="nav-drawer-links">
+      <a href="#inventory" class="deals-link" onclick="closeNavDrawer()">
+        🔥 BIG DEALS
+      </a>
+      <div class="drawer-section-label">Shop by Category</div>
+      <a href="#inventory" onclick="filterCatalog('floortiles'); closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+        FLOORS
+      </a>
+      <a href="#inventory" onclick="filterCatalog('walltiles'); closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        WALLS
+      </a>
+      <a href="#inventory" onclick="filterCatalog('toilets'); closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v4H6z"/><path d="M4 6h16c0 6-3 10-8 11C6 16 4 12 4 6z"/></svg>
+        BATHROOMS
+      </a>
+      <a href="#inventory" onclick="filterCatalog('kitchen-sinks'); closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6V2M16 6V2M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 14v2M9 16h6"/></svg>
+        KITCHENS
+      </a>
+      <a href="#inventory" onclick="filterCatalog('cabinets'); closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M12 9v12"/></svg>
+        CABINETS
+      </a>
+      <a href="#inventory" onclick="filterCatalog('taps'); closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        TAPS & MIXERS
+      </a>
+      <div class="drawer-divider"></div>
+      <div class="drawer-section-label">More</div>
+      <a href="about.html" onclick="closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        ABOUT SHOWROOM
+      </a>
+      <a href="#faq" onclick="closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        FAQ
+      </a>
+      <a href="contact.html" onclick="closeNavDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        CONTACT & LOCATION
+      </a>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="nav-drawer-footer">
+      <a href="https://wa.me/254743519216" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.304A9.945 9.945 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        WhatsApp Order
+      </a>
+      <span class="drawer-phone">📞 <strong>0743 519 216</strong> · Mon–Sat 7:30AM–6:30PM</span>
+    </div>
+  </nav>
 
   <!-- ===== MAIN HEADER ===== -->
   <header class="ctm-main-header">
     <div class="container">
       <div class="ctm-header-row">
 
-        <!-- Enlarged Brand Logo -->
+        <!-- Hamburger Menu Button (mobile only) -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="openNavDrawer()" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          MENU
+        </button>
+
+        <!-- Brand Logo -->
         <a href="index.html" class="ctm-logo-block">
           <img src="assets/images/site/logo.jpg" alt="MissPat Tiles & Interiors" onerror="this.style.display='none'">
           <div class="ctm-logo-text">
@@ -889,7 +1210,7 @@
           </div>
         </a>
 
-        <!-- Live Search Bar -->
+        <!-- Live Search Bar (desktop) -->
         <div class="ctm-search-block">
           <div class="ctm-search-inner">
             <input type="text" id="siteSearchInput" placeholder="Search tiles, toilets, sinks, taps, cabinets, showers..." autocomplete="off">
@@ -898,18 +1219,32 @@
           <div id="siteSearchDropdown" class="search-results-dropdown"></div>
         </div>
 
-        <!-- Clean Trolley Cart Button -->
+        <!-- Header Utilities -->
         <div class="ctm-header-utils">
+          <!-- Mobile search icon -->
+          <button class="mobile-search-btn" id="mobileSearchBtn" aria-label="Search" onclick="toggleMobileSearch()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <!-- Cart -->
           <button id="openQuoteDrawerBtn" class="ctm-quote-btn" title="Open Trolley Cart">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-            Trolley Cart
+            <span class="hide-mobile">Trolley Cart</span>
             <span id="headerQuoteCount" class="badge">0</span>
           </button>
         </div>
       </div>
+
+      <!-- Mobile search bar (toggled) -->
+      <div class="ctm-search-block" id="mobileSearchBar" style="display:none; padding:0.5rem 0 0.65rem;">
+        <div class="ctm-search-inner">
+          <input type="text" id="siteSearchInputMobile" placeholder="Search tiles, toilets, sinks, taps..." autocomplete="off">
+          <button type="button" onclick="runSearch()">🔍</button>
+        </div>
+        <div id="siteSearchDropdownMobile" class="search-results-dropdown"></div>
+      </div>
     </div>
 
-    <!-- CTM Category Nav Bar -->
+    <!-- CTM Category Nav Bar (desktop only) -->
     <nav class="ctm-cat-nav">
       <div class="container">
         <ul>
@@ -1713,5 +2048,32 @@
     }, 4500);
   </script>
   <script src="assets/js/main.js"></script>
+  <script>
+    // ===== MOBILE NAV DRAWER =====
+    function openNavDrawer() {
+      document.getElementById('navDrawer').classList.add('open');
+      document.getElementById('navDrawerOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeNavDrawer() {
+      document.getElementById('navDrawer').classList.remove('open');
+      document.getElementById('navDrawerOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    // Close drawer on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeNavDrawer();
+    });
+
+    // ===== MOBILE SEARCH TOGGLE =====
+    function toggleMobileSearch() {
+      const bar = document.getElementById('mobileSearchBar');
+      const isVisible = bar.style.display !== 'none';
+      bar.style.display = isVisible ? 'none' : 'block';
+      if (!isVisible) {
+        document.getElementById('siteSearchInputMobile').focus();
+      }
+    }
+  </script>
 </body>
 </html>

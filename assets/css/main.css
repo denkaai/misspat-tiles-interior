@@ -1164,7 +1164,12 @@ button {
   gap: 0.75rem;
 }
 
-/* Responsive */
+/* ==========================================================================
+   RESPONSIVE — COMPREHENSIVE MOBILE FIRST
+   Targets: Desktop (>1100px), Tablet (768-1100px), Phone (≤640px), Small (≤400px)
+   ========================================================================== */
+
+/* --- TABLET (max 1100px) --- */
 @media (max-width: 1100px) {
   .ctm-category-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -1175,22 +1180,173 @@ button {
   .hero-banner-grid, .calc-grid {
     grid-template-columns: 1fr;
   }
+  .retail-product-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
 }
 
-@media (max-width: 640px) {
+/* --- IPAD PORTRAIT / LARGE TABLET (max 900px) --- */
+@media (max-width: 900px) {
+  .container {
+    padding: 0 0.85rem;
+  }
   .ctm-category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+  .retail-product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.85rem !important;
+  }
+  .showroom-photo-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .showroom-photo-grid, .trust-grid {
-    grid-template-columns: 1fr;
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .social-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Header: use compact sizing — logo + menu + cart only */
+  .brand-logo-img {
+    height: 64px;
+    max-height: 72px;
+  }
+  .brand-name-group h1 {
+    font-size: 1.35rem;
+  }
+  /* Hide desktop nav bar — replaced by hamburger drawer */
+  .ctm-nav-bar {
+    display: none;
   }
   .header-search {
     display: none;
   }
-  .hero-text-side h2 {
-    font-size: 1.85rem;
+}
+
+/* --- PHONE (max 640px) --- */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 0.75rem;
   }
+
+  /* Header */
+  .header-inner {
+    padding: 0.55rem 0;
+    gap: 0.55rem;
+  }
+  .brand-logo-img {
+    height: 48px;
+    max-height: 54px;
+  }
+  .brand-name-group h1 {
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .brand-name-group span.tagline {
+    display: none;
+  }
+  .header-search {
+    display: none;
+  }
+
+  /* Catalog Grid — 2 columns on phone */
+  .ctm-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  /* Product grid — 2 columns on phone */
+  .retail-product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.65rem !important;
+  }
+
+  /* Product card tighter */
+  .retail-product-card {
+    border-radius: 8px;
+  }
+  .product-info-block {
+    padding: 0.75rem !important;
+  }
+  .product-title {
+    font-size: 0.8rem !important;
+    -webkit-line-clamp: 2 !important;
+  }
+  .product-price-kes {
+    font-size: 1.15rem !important;
+  }
+  .product-btn-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem !important;
+  }
+  .product-btn-row .btn-add,
+  .product-btn-row .btn-checkout {
+    padding: 0.5rem 0.3rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Hero */
+  .hero-showcase-section {
+    padding: 1.5rem 0 2rem;
+  }
+  .hero-text-side h2 {
+    font-size: 1.45rem;
+  }
+  .hero-banner-grid {
+    gap: 1.25rem;
+  }
+
+  /* Section headings */
+  .ctm-section-heading h2 {
+    font-size: 1.45rem;
+  }
+
+  /* Showroom grid — 1 col on phone */
+  .showroom-photo-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Social strip — 1 col */
+  .social-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* --- SMALL PHONE (max 400px) --- */
+@media (max-width: 400px) {
+  .ctm-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .retail-product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  .brand-name-group h1 {
+    font-size: 0.9rem;
+  }
+  .brand-logo-img {
+    height: 40px;
+  }
+  .ctm-cat-label-bar {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.3rem;
   }
 }
