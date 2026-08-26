@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MissPat Kenya — Shopping Cart</title>
+  <link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body class="checkout-body" id="cartReviewPage">
+
+  <!-- Header -->
+  <header class="checkout-header">
+    <div class="checkout-header-nav">
+      <a href="index.html" class="checkout-brand">
+        <div class="brand-badge-box">
+          MISSPAT
+          <span class="brand-badge-sub">KENYA</span>
+        </div>
+        <div class="checkout-brand-title">Tiles <span>& Interiors</span></div>
+      </a>
+      <div style="font-size:0.85rem; color:var(--co-text-muted);">
+        Showroom: <strong>Eastern Bypass, Kamakis, Ruiru</strong>
+      </div>
+    </div>
+
+    <!-- Category Bar (Screenshot 1) -->
+    <div class="cart-category-bar">
+      <a href="index.html#inventory" class="highlight">BIG BIG DEALS</a>
+      <a href="index.html#floortiles">FLOORS</a>
+      <a href="index.html#walltiles">WALLS</a>
+      <a href="index.html#toilets">BATHROOMS</a>
+      <a href="index.html#kitchen-sinks">KITCHENS</a>
+      <a href="index.html#cabinets">MOSAIC & DECOR</a>
+      <a href="index.html">BRANDS</a>
+    </div>
+
+    <!-- Black Title Banner -->
+    <div class="cart-title-banner">
+      Your Cart - Review then Checkout
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="checkout-container">
+    <div class="checkout-layout">
+      
+      <!-- Left Column: Cart Items & FAQ -->
+      <div class="checkout-main-left">
+        <div id="cartItemsList">
+          <!-- Dynamically populated by checkout.js -->
+        </div>
+
+        <!-- FAQ Accordion (Screenshot 1) -->
+        <div class="faq-section">
+          <div class="faq-title">Find some answers here</div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>How Much Is Delivery?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-content">
+              Delivery cost is calculated during checkout based on your exact location and the total weight of your tiles or bathroom fixtures. We offer rapid same-day/next-day site delivery across Ruiru, Kamakis, Thika Road, Kiambu, and greater Nairobi.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>When Will I Get My Order Delivered?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-content">
+              Orders placed before 2:00 PM are dispatched same-day or next business morning. Our logistics team will call you to confirm site accessibility and offloading requirements.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>What If I Ordered More Than What Is Available?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-content">
+              We maintain massive stock at our Eastern Bypass showroom and central warehouse. If any specialty item is momentarily on backorder, our sales manager will notify you immediately via WhatsApp or phone.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>Can I Collect My Order?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-content">
+              Yes! You can choose "Collect" at checkout and pick up your items directly from our showroom on Eastern Bypass, Kamakis, Ruiru with zero collection charges.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>How Can I Reserve Stock?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-content">
+              Proceeding through checkout and confirming your order reference secures your items in our inventory system.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-header">
+              <span>Can I Return Items If I Change My Mind?</span>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-content">
+              Unopened, undamaged tile boxes and original-packaged sanitaryware can be returned or exchanged within 14 days with the purchase receipt.
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Actions -->
+        <div class="cart-bottom-actions">
+          <button id="clearCartBtn">🗑 Clear Trolley</button>
+          <a href="index.html" class="continue-shopping">← Continue Shopping</a>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary (Screenshot 1) -->
+      <div class="checkout-main-right">
+        <div class="order-summary-card">
+          <div class="summary-title-row">
+            <div class="summary-title">Order Summary</div>
+          </div>
+
+          <div class="summary-row">
+            <span style="color:var(--co-text-muted);">Reference Number:</span>
+            <span class="dynamic-order-ref" style="font-family:monospace; font-weight:700;">3478940GKG</span>
+          </div>
+
+          <div class="summary-row">
+            <span style="color:var(--co-text-muted);">Delivery cost for: <strong class="dynamic-weight" style="color:var(--co-text);">2Kg</strong></span>
+            <span style="font-size:0.8rem; color:var(--co-text-muted);">Checkout to calculate</span>
+          </div>
+
+          <div class="summary-row total-row">
+            <span>Total Order incl. VAT</span>
+            <span class="dynamic-total-order" style="color:var(--co-navy);">KES 4,342</span>
+          </div>
+
+          <a href="checkout.html#customer-details-step" id="proceedToCheckoutBtn" class="btn-proceed">
+            Proceed to Checkout →
+          </a>
+
+          <div class="summary-trust-badge">
+            <span>🔒</span> Shopping Online with MissPat is Safe and Secure
+          </div>
+
+          <!-- Online Coupon Toggle -->
+          <div class="coupon-accordion">
+            <div class="coupon-toggle">
+              <span>Do you have an <span class="link">online coupon?</span></span>
+              <span>⌄</span>
+            </div>
+            <div class="coupon-input-wrap">
+              <input type="text" id="couponCodeInput" placeholder="Enter coupon (e.g. MISSPAT10)">
+              <button type="button" id="applyCouponBtn">Apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="checkout-footer">
+    Need Help? Call or 💬 WhatsApp: <a href="https://wa.me/254743519216" target="_blank">0743 519 216</a> / <a href="https://wa.me/254728047230" target="_blank">0728 047 230</a>
+  </footer>
+
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

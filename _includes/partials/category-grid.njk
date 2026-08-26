@@ -1,0 +1,32 @@
+<!-- Signature Grout-Line Category Grid -->
+<section class="category-grid-section">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <div class="mono-label">Stocked Categories • Eastern Bypass Showroom</div>
+        <h2 class="section-title">Explore Materials & Sanitaryware by Category</h2>
+        <p class="section-lead">Genuine inventory stocked on site in Kamakis, Ruiru with verified batch shade consistency.</p>
+      </div>
+      <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--color-text-muted);">
+        10 Categories Stocked
+      </div>
+    </div>
+
+    <!-- The Signature Tile Grout Grid with Dot Joints -->
+    <div class="grout-grid">
+      {% for cat in products.categories %}
+      <div class="grout-card">
+        <div class="grout-card-media">
+          <img src="{{ cat.image }}" alt="{{ cat.name }}" loading="lazy">
+        </div>
+        <h3 class="grout-card-title">{{ cat.name }}</h3>
+        <p class="grout-card-desc">{{ cat.shortDesc }}</p>
+        <div class="grout-card-footer">
+          <span class="grout-card-spec">{{ cat.featuredSpecs }}</span>
+          <a href="#{{ cat.slug }}" class="grout-card-link">View Stock →</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

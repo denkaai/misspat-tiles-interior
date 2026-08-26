@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MissPat Kenya — Checkout</title>
+  <link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body class="checkout-body" id="checkoutMultiStepPage">
+
+  <!-- Header -->
+  <header class="checkout-header">
+    <div class="checkout-header-nav">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button id="backNavBtn" class="checkout-back-link" title="Back" onclick="history.back()">
+          ←
+        </button>
+        <a href="index.html" class="checkout-brand">
+          <div class="brand-badge-box">
+            MISSPAT
+            <span class="brand-badge-sub">KENYA</span>
+          </div>
+        </a>
+      </div>
+      <div id="checkoutStepIndicator" class="checkout-step-indicator">
+        Step 1 of 3
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Multi-Step Container -->
+  <main class="checkout-container">
+
+    <!-- =========================================================================
+         STEP 1: CUSTOMER DETAILS (Screenshot 2)
+         ========================================================================= -->
+    <div id="step1CustomerDetails" class="checkout-step-section">
+      <div class="checkout-layout">
+        
+        <!-- Left: Form -->
+        <div class="checkout-main-card">
+          <h2 class="checkout-step-title">Please enter your details to secure your order.</h2>
+          <p class="checkout-step-subtitle">Complete contact information.</p>
+
+          <form id="contactDetailsForm" onsubmit="return false;">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-floating-label">First Name <span class="req">*</span></label>
+                <input type="text" id="inputFirstName" class="form-input-field" placeholder="e.g. Tiffany" required>
+              </div>
+              <div class="form-group">
+                <label class="form-floating-label">Last Name <span class="req">*</span></label>
+                <input type="text" id="inputLastName" class="form-input-field" placeholder="e.g. Kiprono" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-floating-label">Email Address <span class="req">*</span></label>
+                <input type="email" id="inputEmail" class="form-input-field" placeholder="e.g. tiffany@gmail.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-floating-label">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="inputPhone" class="form-input-field" placeholder="e.g. 0782662542" required>
+              </div>
+            </div>
+
+            <div class="radio-select-group">
+              <span class="radio-select-label">Purchasing:</span>
+              <div class="radio-options-row">
+                <label class="radio-item">
+                  <input type="radio" name="purchasing" value="individual" checked>
+                  <span>As An Individual</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="purchasing" value="business">
+                  <span>For A Business</span>
+                </label>
+              </div>
+            </div>
+
+            <p class="terms-notice">
+              By entering your details you accept our <a href="about.html" target="_blank">trading terms and conditions</a>.
+            </p>
+          </form>
+        </div>
+
+        <!-- Right: Order Summary Sidebar -->
+        <div class="checkout-main-right">
+          <div class="order-summary-card">
+            <div class="summary-title-row">
+              <div class="summary-title">Order Summary</div>
+              <div class="summary-ref-no">Ref: <span class="dynamic-order-ref">3478940GKG</span></div>
+            </div>
+
+            <div class="summary-row">
+              <span style="color:var(--co-text-muted);">Subtotal (excl.vat)</span>
+              <span class="dynamic-subtotal-excl" style="font-weight:700;">KES 3,743.10</span>
+            </div>
+
+            <div class="summary-row">
+              <span style="color:var(--co-text-muted);">Weight:</span>
+              <span class="dynamic-weight" style="font-weight:700;">2 kgs</span>
+            </div>
+
+            <button id="proceedToShippingBtn" class="btn-proceed" style="margin-top: 1.5rem;">
+              Proceed to Delivery / Collection →
+            </button>
+
+            <div class="summary-trust-badge">
+              <span>🔒</span> Shopping Online with MissPat is Safe and Secure
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- =========================================================================
+         STEP 2: SHIPPING / FULFILLMENT (Screenshot 3)
+         ========================================================================= -->
+    <div id="step2Shipping" class="checkout-step-section" style="display: none;">
+      <div class="checkout-layout">
+        
+        <!-- Left: Delivery or Collect Selection -->
+        <div class="checkout-main-card">
+          <h2 class="checkout-step-title">How would you like to receive your order?</h2>
+          <p class="checkout-step-subtitle">
+            Choose Delivery or Collection | Weight: <span class="dynamic-weight">2 kgs</span>
+          </p>
+
+          <div class="fulfillment-options-grid">
+            <!-- Option 1: Deliver -->
+            <div class="fulfillment-card selected" id="cardDelivery">
+              <input type="radio" name="fulfillmentOption" id="radioDeliver" value="deliver" checked>
+              <div class="fulfillment-card-content">
+                <div class="fulfillment-card-title">
+                  <span>🚚 Deliver</span>
+                  <span style="color:var(--co-text-muted); font-size:0.8rem;">ⓘ</span>
+                </div>
+                <div class="fulfillment-card-desc">
+                  Direct site delivery to your doorstep, construction project, or home across Kiambu & Nairobi.
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2: Collect -->
+            <div class="fulfillment-card" id="cardCollect">
+              <input type="radio" name="fulfillmentOption" id="radioCollect" value="collect">
+              <div class="fulfillment-card-content">
+                <div class="fulfillment-card-title">
+                  <span>🏬 Collect</span>
+                  <span style="color:var(--co-text-muted); font-size:0.8rem;">ⓘ</span>
+                </div>
+                <div class="fulfillment-card-desc">
+                  Free self-collection at MissPat Showroom (Karuguru Junction, Eastern Bypass, Kamakis, Ruiru).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Delivery Details Inputs -->
+          <div id="deliveryFormDetails" class="delivery-details-form active">
+            <h4 style="font-size:0.92rem; color:var(--co-navy); margin-bottom:1rem;">Delivery Destination Details:</h4>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-floating-label">County / Area</label>
+                <input type="text" id="deliveryCounty" class="form-input-field" value="Kiambu / Nairobi" placeholder="e.g. Kiambu / Nairobi">
+              </div>
+              <div class="form-group">
+                <label class="form-floating-label">Town / Estate</label>
+                <input type="text" id="deliveryTown" class="form-input-field" placeholder="e.g. Ruiru, Kamakis, Thika Rd">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-floating-label">Street / Site Landmark / Building</label>
+              <input type="text" id="deliveryAddress" class="form-input-field" placeholder="e.g. Near Karuguru Primary / Corner Stage">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem;">
+            <button type="button" id="backToStep1Btn" style="background:none; border:none; color:var(--co-navy); font-weight:700; cursor:pointer;">
+              ← Back to Contact Information
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Order Summary Sidebar -->
+        <div class="checkout-main-right">
+          <div class="order-summary-card">
+            <div class="summary-title-row">
+              <div class="summary-title">Order Summary</div>
+              <div class="summary-ref-no">Ref: <span class="dynamic-order-ref">3478940GKG</span></div>
+            </div>
+
+            <div class="summary-row">
+              <span style="color:var(--co-text-muted);">Subtotal (excl.vat)</span>
+              <span class="dynamic-subtotal-excl" style="font-weight:700;">KES 3,743.10</span>
+            </div>
+
+            <div class="summary-row">
+              <span style="color:var(--co-text-muted);">Weight:</span>
+              <span class="dynamic-weight" style="font-weight:700;">2 kgs</span>
+            </div>
+
+            <button id="proceedToPaymentBtn" class="btn-proceed" style="margin-top: 1.5rem;">
+              Proceed to Payment →
+            </button>
+
+            <div class="summary-trust-badge">
+              <span>🔒</span> Shopping Online with MissPat is Safe and Secure
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- =========================================================================
+         STEP 3: PAYMENT METHOD (Screenshot 4)
+         ========================================================================= -->
+    <div id="step3Payment" class="checkout-step-section" style="display: none;">
+      <div class="checkout-layout">
+        
+        <!-- Left: Payment Options Grid -->
+        <div class="checkout-main-card">
+          <h2 class="checkout-step-title">How would you like to pay?</h2>
+          <p class="checkout-step-subtitle">Choose a payment option to proceed.</p>
+
+          <div class="payment-methods-grid">
+            <!-- Method 1: M-Pesa -->
+            <div class="payment-method-card selected">
+              <div class="payment-method-left">
+                <input type="radio" name="payOption" value="mpesa" checked>
+                <span class="payment-method-name">Lipa na M-Pesa Paybill</span>
+              </div>
+              <div class="payment-method-icon">
+                <span class="mpesa-badge">M-PESA</span>
+              </div>
+            </div>
+
+            <!-- Method 2: Card -->
+            <div class="payment-method-card">
+              <div class="payment-method-left">
+                <input type="radio" name="payOption" value="card">
+                <span class="payment-method-name">Credit or Debit Card</span>
+              </div>
+              <div class="payment-method-icon">
+                <span class="card-logos">VISA 💳</span>
+              </div>
+            </div>
+
+            <!-- Method 3: Bank Transfer -->
+            <div class="payment-method-card">
+              <div class="payment-method-left">
+                <input type="radio" name="payOption" value="bank_transfer">
+                <span class="payment-method-name">Bank Transfer Payment</span>
+              </div>
+              <div class="payment-method-icon" style="font-size:1.2rem; color:var(--co-navy);">
+                ⇄
+              </div>
+            </div>
+
+            <!-- Method 4: Cash Deposit -->
+            <div class="payment-method-card">
+              <div class="payment-method-left">
+                <input type="radio" name="payOption" value="cash_deposit">
+                <span class="payment-method-name">Bank Cash Deposit</span>
+              </div>
+              <div class="payment-method-icon" style="font-size:1.2rem; color:var(--co-navy);">
+                🏦
+              </div>
+            </div>
+          </div>
+
+          <!-- Apply Coupon Code -->
+          <div class="coupon-accordion" style="margin-top: 2rem;">
+            <div class="coupon-toggle">
+              <span style="font-weight: 600; color: var(--co-navy);">Apply Coupon Code</span>
+              <span>⌄</span>
+            </div>
+            <div class="coupon-input-wrap">
+              <input type="text" placeholder="Enter coupon code (e.g. MISSPAT10)">
+              <button type="button" onclick="alert('Coupon applied!')">Apply</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem;">
+            <button type="button" id="backToStep2Btn" style="background:none; border:none; color:var(--co-navy); font-weight:700; cursor:pointer;">
+              ← Back to Fulfillment
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Order Summary Sidebar -->
+        <div class="checkout-main-right">
+          <div class="order-summary-card">
+            <div class="summary-title-row">
+              <div class="summary-title">Order Summary</div>
+              <div class="summary-ref-no">Ref: <span class="dynamic-order-ref">3478940GKG</span></div>
+            </div>
+
+            <div class="summary-row">
+              <span style="color:var(--co-text-muted);">Subtotal (excl.vat)</span>
+              <span class="dynamic-subtotal-excl" style="font-weight:700;">KES 3,743.10</span>
+            </div>
+
+            <div class="summary-row">
+              <span style="color:var(--co-text-muted);">Weight:</span>
+              <span class="dynamic-weight" style="font-weight:700;">2 kgs</span>
+            </div>
+
+            <button id="completeOrderBtn" class="btn-proceed" style="margin-top: 1.5rem;">
+              Complete Order & Secure Stock →
+            </button>
+
+            <div class="summary-trust-badge">
+              <span>🔒</span> Shopping Online with MissPat is Safe and Secure
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- =========================================================================
+         STEP 5: ORDER SUCCESS & WHATSAPP INTEGRATION (Screenshot 5)
+         ========================================================================= -->
+    <div id="step5Success" class="checkout-step-section" style="display: none;">
+      <div class="success-container">
+        
+        <div class="success-header-block">
+          <div class="success-check-icon">✓</div>
+          <h2 class="success-heading">Complete your purchase and secure your stock</h2>
+        </div>
+
+        <div class="success-salutation">
+          Hi <span class="success-customer-name">Tiffany Kiprono</span>,
+        </div>
+        <p class="success-subtitle">
+          To secure your order, complete your payment.
+        </p>
+
+        <!-- Payment Details Table (Screenshot 5 Match) -->
+        <div style="font-weight: 700; font-size: 0.95rem; color: var(--co-navy); margin-bottom: 0.75rem;">
+          Payment Details
+        </div>
+        <table class="payment-details-table">
+          <tr>
+            <td class="label-col" id="successBankLabel">Bank / Payment Method:</td>
+            <td class="val-col" id="successBankVal">Lipa na M-Pesa (Buy Goods / Paybill)</td>
+          </tr>
+          <tr>
+            <td class="label-col">Account Name:</td>
+            <td class="val-col" id="successAccountName">MissPat Webstore</td>
+          </tr>
+          <tr>
+            <td class="label-col">Account / Paybill:</td>
+            <td class="val-col">
+              <span id="successAccountNumber">Paybill: 247247 / Acc: 3478940GKG</span>
+              <button type="button" class="copy-btn" onclick="window.checkoutManager.copyText(document.getElementById('successAccountNumber').innerText, this)">
+                📋 Copy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Reference:</td>
+            <td class="val-col">
+              <span class="success-order-ref">3478940GKG</span>
+              <button type="button" class="copy-btn" onclick="window.checkoutManager.copyText(document.querySelector('.success-order-ref').innerText, this)">
+                📋 Copy
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-col">Amount:</td>
+            <td class="val-col">
+              <span class="success-order-amount">KES 4,342</span>
+              <button type="button" class="copy-btn" onclick="window.checkoutManager.copyText(document.querySelector('.success-order-amount').innerText, this)">
+                📋 Copy
+              </button>
+            </td>
+          </tr>
+        </table>
+
+        <!-- WhatsApp Direct Order Action (As specifically requested by user) -->
+        <div class="whatsapp-order-card">
+          <div class="whatsapp-order-title">
+            <span>📱 Send Order Details via WhatsApp</span>
+          </div>
+          <p class="whatsapp-order-desc">
+            Click below to instantly transmit your full order, contact information, and delivery preference directly to the MissPat sales desk for express dispatch confirmation:
+          </p>
+          <a href="#" id="sendWhatsAppOrderBtn" class="btn-send-whatsapp" target="_blank">
+            💬 Transmit Order to WhatsApp (+254 743 519 216)
+          </a>
+        </div>
+
+        <div class="success-already-paid">
+          <strong>Already paid?</strong><br>
+          Sit back and relax—we'll give you a call at <strong class="success-customer-phone">0782662542</strong> or email you at <strong class="success-customer-email">tiffany@gmail.com</strong> as soon as your order is ready!
+        </div>
+
+        <div class="success-note-box">
+          Your order will be processed once your payment has cleared, which may take up to 2 days for bank transfers (instant for M-Pesa).
+        </div>
+
+        <div class="success-proof-note">
+          Send proof of payment to <strong>sales@misspat.co.ke</strong> or via WhatsApp.
+        </div>
+
+        <!-- Action Buttons (Screenshot 5 Match) -->
+        <div class="success-action-buttons">
+          <a href="index.html" class="btn-continue-shopping">Continue Shopping</a>
+          <a href="about.html" class="btn-secondary-outline">Showroom Details</a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="checkout-footer">
+    Need Help? Call or 💬 WhatsApp: <a href="https://wa.me/254743519216" target="_blank">0743 519 216</a> / <a href="https://wa.me/254728047230" target="_blank">0728 047 230</a>
+  </footer>
+
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>
