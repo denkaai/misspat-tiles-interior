@@ -2006,7 +2006,7 @@
     let currentCategoryFilter = 'all';
     let isExpandedAll = false;
 
-    fetch('_data/products.json')
+    fetch('/assets/data/products.json')
       .then(r => r.json())
       .then(data => {
         PRODUCTS = data.products || [];
