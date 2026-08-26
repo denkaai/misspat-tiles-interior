@@ -1476,47 +1476,47 @@
     <div class="container">
       <div class="section-title-row">
         <h2>Shop By Category</h2>
-        <a href="#inventory">View all products →</a>
+        <a href="#inventory" onclick="filterCatalog('all')">View all products →</a>
       </div>
       <div class="ctm-category-grid">
         <div class="ctm-cat-card" onclick="filterCatalog('showers')">
-          <img src="assets/images/showers/shower-enclosure-pentagon-chrome-frame.jpg" alt="Baths & Enclosures" loading="lazy">
+          <img src="assets/images/showers/shower-enclosure-pentagon-chrome-frame.jpg" alt="Baths & Enclosures" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Baths & Enclosures</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('toilets')">
-          <img src="assets/images/toilets/white_tetragon_wall_hung_toilet_pan.jpg" alt="Toilets" loading="lazy">
+          <img src="assets/images/toilets/white_tetragon_wall_hung_toilet_pan.jpg" alt="Toilets" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Toilets</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('showers')">
-          <img src="assets/images/Chrome Adjustable Pivot Shower Door.jpg" alt="Showers" loading="lazy">
+          <img src="assets/images/Chrome Adjustable Pivot Shower Door.jpg" alt="Showers" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Showers</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('cabinets')">
-          <img src="assets/images/gallery/cabinet-1.jpg" alt="Cabinets" loading="lazy">
+          <img src="assets/images/gallery/cabinet-1.jpg" alt="Cabinets" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Cabinets</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('cabinets')">
-          <img src="assets/images/cabinets/ekos-cabinet-basin.webp" alt="Basins" loading="lazy">
+          <img src="assets/images/cabinets/ekos-cabinet-basin.webp" alt="Basins" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Basins</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('taps')">
-          <img src="assets/images/taps/classico-single-lever-sink-mixer-chrome.webp" alt="Taps & Mixers" loading="lazy">
+          <img src="assets/images/taps/classico-single-lever-sink-mixer-chrome.webp" alt="Taps & Mixers" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Taps & Mixers</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('anti-twist')">
-          <img src="assets/images/anti-twist/shaka-black-anti-twist-nickel-plate.jpg" alt="Anti-Twist Hoses" loading="lazy">
+          <img src="assets/images/anti-twist/shaka-black-anti-twist-nickel-plate.jpg" alt="Anti-Twist Hoses" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Anti-Twist Hoses</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('bath-accessories')">
-          <img src="assets/images/bath-accessories/bath-1.jpg" alt="Bath Accessories" loading="lazy">
+          <img src="assets/images/bath-accessories/bath-1.jpg" alt="Bath Accessories" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Bath Accessories</div>
         </div>
         <div class="ctm-cat-card" onclick="filterCatalog('kitchen-sinks')">
-          <img src="assets/images/kitchen sinks/trendy-black-kitchen-sink.webp" alt="Kitchen Sinks" loading="lazy">
+          <img src="assets/images/kitchen sinks/trendy-black-kitchen-sink.webp" alt="Kitchen Sinks" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Kitchen Sinks</div>
         </div>
-        <div class="ctm-cat-card" onclick="filterCatalog('kitchen-taps')">
-          <img src="assets/images/kitchen taps/moderna-lever-sink-mixer-chrome.webp" alt="Kitchen Taps" loading="lazy">
+        <div class="ctm-cat-card" onclick="filterCatalog('taps')">
+          <img src="assets/images/kitchen taps/moderna-lever-sink-mixer-chrome.webp" alt="Kitchen Taps" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
           <div class="ctm-cat-label-bar">Kitchen Taps</div>
         </div>
       </div>
@@ -2105,46 +2105,57 @@
 
       const filtered = currentCategoryFilter === 'all'
         ? products
-        : products.filter(p => p.category === currentCategoryFilter);
+        : products.filter(p => {
+            if (p.category === currentCategoryFilter) return true;
+            if (currentCategoryFilter === 'showers' && (p.name.toLowerCase().includes('shower') || p.name.toLowerCase().includes('enclosure') || p.name.toLowerCase().includes('door'))) return true;
+            if (currentCategoryFilter === 'toilets' && (p.name.toLowerCase().includes('toilet') || p.name.toLowerCase().includes('urinal') || p.name.toLowerCase().includes('pan') || p.name.toLowerCase().includes('suite'))) return true;
+            if (currentCategoryFilter === 'taps' && (p.name.toLowerCase().includes('tap') || p.name.toLowerCase().includes('mixer') || p.name.toLowerCase().includes('spout'))) return true;
+            if (currentCategoryFilter === 'cabinets' && (p.name.toLowerCase().includes('cabinet') || p.name.toLowerCase().includes('vanity') || p.name.toLowerCase().includes('basin') || p.name.toLowerCase().includes('mirror'))) return true;
+            return false;
+          });
 
       const itemsToDisplay = (currentCategoryFilter === 'all' && !isExpandedAll)
         ? filtered.slice(0, 12)
         : filtered;
 
-      container.innerHTML = itemsToDisplay.map(p => `
-        <div class="retail-product-card" data-category="${p.category}" id="${p.id}">
-          <div class="product-image-wrap">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
-            <span class="product-sku-tag">${p.sku || 'MISSPAT'}</span>
-          </div>
-          <div class="product-card-body">
-            <div class="product-category-label">${p.categoryName}</div>
-            <h3 class="product-card-title">${p.name}</h3>
-            <ul class="product-specs-list">
-              <li><span>Format:</span><strong>${p.format || '—'}</strong></li>
-              <li><span>Coverage:</span><strong>${p.boxCoverage || '—'}</strong></li>
-              <li><span>Finish:</span><strong>${p.finish || '—'}</strong></li>
-              <li><span>Body:</span><strong>${p.material || '—'}</strong></li>
-            </ul>
-            <div class="product-price-row">
-              <div>
-                <div class="product-price-kes">KES ${Number(p.price).toLocaleString()}</div>
-                <div class="product-price-unit">per ${p.unit}</div>
+      if (itemsToDisplay.length === 0) {
+        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem 1rem; color:#94A3B8;">No products found in this category right now. <button onclick="filterCatalog('all')" style="color:#F5C542; background:none; border:none; text-decoration:underline; font-weight:700; cursor:pointer;">View all inventory →</button></div>`;
+      } else {
+        container.innerHTML = itemsToDisplay.map(p => `
+          <div class="retail-product-card" data-category="${p.category}" id="${p.id}">
+            <div class="product-image-wrap">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
+              <span class="product-sku-tag">${p.sku || 'MISSPAT'}</span>
+            </div>
+            <div class="product-card-body">
+              <div class="product-category-label">${p.categoryName}</div>
+              <h3 class="product-card-title">${p.name}</h3>
+              <ul class="product-specs-list">
+                <li><span>Format:</span><strong>${p.format || '—'}</strong></li>
+                <li><span>Coverage:</span><strong>${p.boxCoverage || '—'}</strong></li>
+                <li><span>Finish:</span><strong>${p.finish || '—'}</strong></li>
+                <li><span>Body:</span><strong>${p.material || '—'}</strong></li>
+              </ul>
+              <div class="product-price-row">
+                <div>
+                  <div class="product-price-kes">KES ${Number(p.price).toLocaleString()}</div>
+                  <div class="product-price-unit">per ${p.unit}</div>
+                </div>
+              </div>
+              <div class="product-btn-row">
+                <button class="btn-add" onclick="window.misspatCart && window.misspatCart.addItem(${JSON.stringify(p).replace(/"/g,'&quot;')})" title="Add to Trolley Cart">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                  + Trolley
+                </button>
+                <button class="btn-checkout" onclick="window.misspatCart && window.misspatCart.addItem(${JSON.stringify(p).replace(/"/g,'&quot;')}); window.location.href='cart.html';" title="Instant Checkout">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                  Checkout →
+                </button>
               </div>
             </div>
-            <div class="product-btn-row">
-              <button class="btn-add" onclick="window.misspatCart && window.misspatCart.addItem(${JSON.stringify(p).replace(/"/g,'&quot;')})" title="Add to Trolley Cart">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                + Trolley
-              </button>
-              <button class="btn-checkout" onclick="window.misspatCart && window.misspatCart.addItem(${JSON.stringify(p).replace(/"/g,'&quot;')}); window.location.href='cart.html';" title="Instant Checkout">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                Checkout →
-              </button>
-            </div>
           </div>
-        </div>
-      `).join('');
+        `).join('');
+      }
 
       // Load More Button Container
       let loadMoreContainer = document.getElementById('loadMoreContainer');
@@ -2176,12 +2187,13 @@
     // ====== FILTER CATALOG ======
     function filterCatalog(category) {
       currentCategoryFilter = category;
+      isExpandedAll = true;
       document.querySelectorAll('.filter-tab-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.filter === category || (category === 'all' && b.dataset.filter === 'all'));
       });
       renderCatalog(PRODUCTS);
       const inv = document.getElementById('inventory');
-      if (inv) inv.scrollIntoView({ behavior: 'smooth' });
+      if (inv) inv.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     document.querySelectorAll('.filter-tab-btn').forEach(btn => {
