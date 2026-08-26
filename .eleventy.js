@@ -1,6 +1,8 @@
 module.exports = function(eleventyConfig) {
-  // Passthrough copy for assets
+  // Passthrough copy for assets, css, and js
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("css");
+  eleventyConfig.addPassthroughCopy("js");
 
   // Filter for currency formatting in KES
   eleventyConfig.addFilter("currency", function(val) {
@@ -14,8 +16,9 @@ module.exports = function(eleventyConfig) {
       data: "_data",
       output: "_site"
     },
-    templateFormats: ["njk", "html", "md"],
-    htmlTemplateEngine: "njk",
-    markdownTemplateEngine: "njk"
+    templateFormats: ["html", "njk", "md"],
+    htmlTemplateEngine: false,
+    markdownTemplateEngine: false
   };
 };
+
