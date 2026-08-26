@@ -2002,6 +2002,10 @@
     // ====== LIVE SEARCH ENGINE ======
     let PRODUCTS = [];
 
+    let PRODUCTS = [];
+    let currentCategoryFilter = 'all';
+    let isExpandedAll = false;
+
     fetch('_data/products.json')
       .then(r => r.json())
       .then(data => {
@@ -2010,66 +2014,107 @@
       })
       .catch(err => console.error('Product load error:', err));
 
-    const searchInput = document.getElementById('siteSearchInput');
-    const searchDropdown = document.getElementById('siteSearchDropdown');
+    // ====== UNIFIED MULTI-INPUT SEARCH ======
+    function setupSearchInput(inputEl, dropdownEl) {
+      if (!inputEl || !dropdownEl) return;
+      inputEl.addEventListener('input', function() {
+        const q = this.value.trim().toLowerCase();
+        if (q.length < 2) { dropdownEl.classList.remove('active'); return; }
 
-    searchInput.addEventListener('input', function() {
-      const q = this.value.trim().toLowerCase();
-      if (q.length < 2) { searchDropdown.classList.remove('active'); return; }
+        const matches = PRODUCTS.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          (p.categoryName || '').toLowerCase().includes(q) ||
+          (p.finish || '').toLowerCase().includes(q) ||
+          (p.format || '').toLowerCase().includes(q) ||
+          (p.sku || '').toLowerCase().includes(q)
+        ).slice(0, 8);
 
-      const matches = PRODUCTS.filter(p =>
-        p.name.toLowerCase().includes(q) ||
-        (p.categoryName || '').toLowerCase().includes(q) ||
-        (p.finish || '').toLowerCase().includes(q) ||
-        (p.format || '').toLowerCase().includes(q) ||
-        (p.sku || '').toLowerCase().includes(q)
-      ).slice(0, 8);
-
-      if (matches.length === 0) {
-        searchDropdown.innerHTML = `<div class="search-no-results">No products found for "${this.value}" — try "floor tile" or "chrome tap"</div>`;
-      } else {
-        searchDropdown.innerHTML = matches.map(p => `
-          <div class="search-result-item" onclick="selectSearchResult('${p.id}', '${p.category}')">
-            <img src="${p.image}" alt="${p.name}" onerror="this.src='assets/images/floortiles/Krion Polished Porcelain Floor Tile.jpg'">
-            <div>
-              <div class="sri-name">${p.name}</div>
-              <div class="sri-price">KES ${Number(p.price).toLocaleString()} / ${p.unit}</div>
+        if (matches.length === 0) {
+          dropdownEl.innerHTML = `<div class="search-no-results" style="padding:0.75rem 1rem; color:#94A3B8; font-size:0.85rem;">No products found for "${this.value}"</div>`;
+        } else {
+          dropdownEl.innerHTML = matches.map(p => `
+            <div class="search-result-item" onclick="selectSearchResult('${p.id}', '${p.category}')">
+              <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
+              <div>
+                <div class="sri-name">${p.name}</div>
+                <div class="sri-price">KES ${Number(p.price).toLocaleString()} / ${p.unit}</div>
+              </div>
             </div>
-          </div>
-        `).join('');
-      }
-      searchDropdown.classList.add('active');
-    });
+          `).join('');
+        }
+        dropdownEl.classList.add('active');
+      });
+    }
+
+    const mainSearchInput = document.getElementById('siteSearchInput');
+    const mainSearchDropdown = document.getElementById('siteSearchDropdown');
+    setupSearchInput(mainSearchInput, mainSearchDropdown);
+
+    const mobileSearchInput = document.getElementById('siteSearchInputMobile');
+    const mobileSearchDropdown = document.getElementById('siteSearchDropdownMobile');
+    setupSearchInput(mobileSearchInput, mobileSearchDropdown);
+
+    const drawerSearchInput = document.getElementById('drawerSearchInput');
+    if (drawerSearchInput) {
+      drawerSearchInput.addEventListener('input', function() {
+        const q = this.value.trim().toLowerCase();
+        if (q.length >= 2) {
+          filterCatalog('all');
+          document.querySelectorAll('.retail-product-card').forEach(c => {
+            const txt = c.innerText.toLowerCase();
+            c.style.display = txt.includes(q) ? 'flex' : 'none';
+          });
+          closeNavDrawer();
+          const inv = document.getElementById('inventory');
+          if (inv) inv.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
 
     function runSearch() {
-      searchInput.dispatchEvent(new Event('input'));
+      if (mainSearchInput && mainSearchInput.value) mainSearchInput.dispatchEvent(new Event('input'));
+      if (mobileSearchInput && mobileSearchInput.value) mobileSearchInput.dispatchEvent(new Event('input'));
     }
 
     function selectSearchResult(productId, category) {
-      searchDropdown.classList.remove('active');
-      searchInput.value = '';
+      if (mainSearchDropdown) mainSearchDropdown.classList.remove('active');
+      if (mobileSearchDropdown) mobileSearchDropdown.classList.remove('active');
+      if (mainSearchInput) mainSearchInput.value = '';
+      if (mobileSearchInput) mobileSearchInput.value = '';
       filterCatalog(category);
       setTimeout(() => {
         const el = document.getElementById(productId);
-        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.outline = '3px solid var(--brand-gold)'; setTimeout(() => el.style.outline = '', 2000); }
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.outline = '3px solid var(--brand-gold)'; setTimeout(() => el.style.outline = '', 2200); }
         else { document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' }); }
       }, 300);
     }
 
     document.addEventListener('click', function(e) {
-      if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
-        searchDropdown.classList.remove('active');
+      if (mainSearchInput && !mainSearchInput.contains(e.target) && mainSearchDropdown && !mainSearchDropdown.contains(e.target)) {
+        mainSearchDropdown.classList.remove('active');
+      }
+      if (mobileSearchInput && !mobileSearchInput.contains(e.target) && mobileSearchDropdown && !mobileSearchDropdown.contains(e.target)) {
+        mobileSearchDropdown.classList.remove('active');
       }
     });
 
-    // ====== CATALOG RENDER (BLUE & GOLD LUXURY THEME — NO IN STOCK BADGE) ======
+    // ====== CATALOG RENDER (WITH LOAD MORE PAGINATION FOR FAST SCROLLING) ======
     function renderCatalog(products) {
       const container = document.getElementById('dynamicCatalogGrid');
       if (!container) return;
-      container.innerHTML = products.map(p => `
+
+      const filtered = currentCategoryFilter === 'all'
+        ? products
+        : products.filter(p => p.category === currentCategoryFilter);
+
+      const itemsToDisplay = (currentCategoryFilter === 'all' && !isExpandedAll)
+        ? filtered.slice(0, 12)
+        : filtered;
+
+      container.innerHTML = itemsToDisplay.map(p => `
         <div class="retail-product-card" data-category="${p.category}" id="${p.id}">
           <div class="product-image-wrap">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='assets/images/floortiles/Krion Polished Porcelain Floor Tile.jpg'">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
             <span class="product-sku-tag">${p.sku || 'MISSPAT'}</span>
           </div>
           <div class="product-card-body">
@@ -2100,16 +2145,41 @@
           </div>
         </div>
       `).join('');
+
+      // Load More Button Container
+      let loadMoreContainer = document.getElementById('loadMoreContainer');
+      if (!loadMoreContainer) {
+        loadMoreContainer = document.createElement('div');
+        loadMoreContainer.id = 'loadMoreContainer';
+        loadMoreContainer.style.cssText = 'grid-column: 1 / -1; text-align: center; margin-top: 2rem;';
+        container.parentNode.appendChild(loadMoreContainer);
+      }
+
+      if (currentCategoryFilter === 'all' && !isExpandedAll && filtered.length > 12) {
+        const remaining = filtered.length - 12;
+        loadMoreContainer.innerHTML = `
+          <button onclick="expandCatalogAll()" style="background: linear-gradient(135deg, #D4A017 0%, #F5C542 100%); color: #061221; font-weight: 800; font-size: 0.95rem; padding: 0.85rem 2.2rem; border-radius: 30px; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(212,160,23,0.4); transition: transform 0.2s ease;">
+            👇 View All Products (${remaining} more items)
+          </button>
+        `;
+        loadMoreContainer.style.display = 'block';
+      } else {
+        loadMoreContainer.style.display = 'none';
+      }
     }
 
-    // ====== FILTER ======
+    function expandCatalogAll() {
+      isExpandedAll = true;
+      renderCatalog(PRODUCTS);
+    }
+
+    // ====== FILTER CATALOG ======
     function filterCatalog(category) {
+      currentCategoryFilter = category;
       document.querySelectorAll('.filter-tab-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.filter === category || (category === 'all' && b.dataset.filter === 'all'));
       });
-      document.querySelectorAll('.retail-product-card[data-category]').forEach(c => {
-        c.style.display = (category === 'all' || c.dataset.category === category) ? 'flex' : 'none';
-      });
+      renderCatalog(PRODUCTS);
       const inv = document.getElementById('inventory');
       if (inv) inv.scrollIntoView({ behavior: 'smooth' });
     }
@@ -2148,7 +2218,6 @@
       document.getElementById('navDrawerOverlay').classList.remove('active');
       document.body.style.overflow = '';
     }
-    // Close drawer on Escape key
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeNavDrawer();
     });
@@ -2158,7 +2227,7 @@
       const bar = document.getElementById('mobileSearchBar');
       const isVisible = bar.style.display !== 'none';
       bar.style.display = isVisible ? 'none' : 'block';
-      if (!isVisible) {
+      if (!isVisible && document.getElementById('siteSearchInputMobile')) {
         document.getElementById('siteSearchInputMobile').focus();
       }
     }
