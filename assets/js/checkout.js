@@ -138,17 +138,15 @@
         });
       }
 
-      const couponApplyBtn = document.getElementById('applyCouponBtn');
-      if (couponApplyBtn) {
-        couponApplyBtn.addEventListener('click', () => {
-          const codeInput = document.getElementById('couponCodeInput');
-          if (codeInput && codeInput.value.trim().toUpperCase() === 'MISSPAT10') {
-            this.orderData.discount = 0.10;
-            this.saveOrderData();
-            alert('Promo code applied: 10% discount!');
-            this.updateCartSummary();
+      const proceedBtn = document.getElementById('proceedToCheckoutBtn');
+      if (proceedBtn) {
+        proceedBtn.addEventListener('click', (e) => {
+          if (this.cart.length === 0) {
+            e.preventDefault();
+            alert('Your trolley is empty. Please select products from our catalog first.');
+            window.location.href = 'index.html#inventory';
           } else {
-            alert('Invalid coupon code. Try "MISSPAT10"');
+            window.location.href = 'checkout.html#customer-details-step';
           }
         });
       }

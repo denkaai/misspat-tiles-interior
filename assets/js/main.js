@@ -363,8 +363,11 @@
 
         const text = `Hello MissPat Showroom (Kamakis, Ruiru) 👋\nI would like to book an In-Showroom 3D Consultation & Site Assessment:\n- Name: ${name}\n- Phone: ${phone}\n- Project Scope: ${project}\n- Preferred Date: ${date}`;
         window.open(`https://wa.me/254728047230?text=${encodeURIComponent(text)}`, '_blank');
-        window.misspatCart.showToast('Thank you! Redirecting to WhatsApp to confirm your showroom visit.');
+        if (window.misspatCart) window.misspatCart.showToast('Thank you! Redirecting to WhatsApp to confirm your showroom visit.');
       });
     }
   });
+
+  // Global instantiation
+  window.misspatCart = new MissPatCart();
 })();
