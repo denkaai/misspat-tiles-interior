@@ -150,6 +150,19 @@
           }
         });
       }
+
+      const cartWhatsAppBtn = document.getElementById('cartWhatsAppBtn');
+      if (cartWhatsAppBtn) {
+        cartWhatsAppBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (this.cart.length === 0) {
+            alert('Your trolley is empty. Please select products from our catalog first.');
+            return;
+          }
+          const whatsappUrl = this.generateWhatsAppUrl();
+          window.open(whatsappUrl, '_blank');
+        });
+      }
     }
 
     renderCartItems() {
