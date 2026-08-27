@@ -13,7 +13,7 @@
   "categories": [
     { "slug": "floortiles", "name": "Floor Tiles", "count": 16, "image": "assets/images/floortiles/Krion Polished Porcelain Floor Tile.jpg", "spec": "60x60 · 60x120 · 20x120cm" },
     { "slug": "walltiles", "name": "Wall Tiles", "count": 14, "image": "assets/images/walltiles/bevelled-white-matt-ceramic-wall-tile.jpg", "spec": "Subway 10x20 · 25x40 · 30x60cm" },
-    { "slug": "toilets", "name": "Toilets & Sanitaryware", "count": 11, "image": "assets/images/toilets/white_tetragon_wall_hung_toilet_pan.jpg", "spec": "Rimless · Wall-Hung · Dual-Flush" },
+    { "slug": "toilets", "name": "Toilets & Sanitaryware", "count": 15, "image": "assets/images/toilets/white_tetragon_wall_hung_toilet_pan.jpg", "spec": "Rimless · Wall-Hung · Dual-Flush" },
     { "slug": "taps", "name": "Basin & Bidet Taps", "count": 10, "image": "assets/images/taps/classico-single-lever-sink-mixer-chrome.webp", "spec": "Solid Brass · Ceramic Disc" },
     { "slug": "kitchen-sinks", "name": "Kitchen Sinks", "count": 6, "image": "assets/images/kitchen sinks/trendy-black-kitchen-sink.webp", "spec": "SUS304 Stainless · Quartz Stone" },
     { "slug": "cabinets", "name": "Vanities & Mirror Cabinets", "count": 4, "image": "assets/images/cabinets/spazio-grey-mirror-cabinet.webp", "spec": "Soft-Close · Moisture Resistant" },
@@ -1051,6 +1051,62 @@
       "finish": "Natural Fluted Oak Wood Finish",
       "material": "Waterproof Marine Plywood",
       "sku": "MP-CAB-FLUTED-OAK"
+    },
+    {
+      "id": "tl-toilet-1",
+      "name": "Toilet Model 1 – Wall-Hung Classic",
+      "category": "toilets",
+      "categoryName": "Toilets \u0026 Sanitaryware",
+      "image": "assets/images/toilets/toilet (1).jpg",
+      "price": 24000,
+      "unit": "pc",
+      "format": "540 x 360 x 350 mm",
+      "boxCoverage": "Pan + Closure Seat",
+      "finish": "Gloss White",
+      "material": "Vitreous China",
+      "sku": "MP-TOI-1"
+    },
+    {
+      "id": "tl-toilet-2",
+      "name": "Toilet Model 2 – Dual-Flush Compact",
+      "category": "toilets",
+      "categoryName": "Toilets \u0026 Sanitaryware",
+      "image": "assets/images/toilets/toilet (2).jpg",
+      "price": 22000,
+      "unit": "pc",
+      "format": "530 x 360 mm",
+      "boxCoverage": "Pan + Dual-Flush Mechanism",
+      "finish": "Matte White",
+      "material": "Vitreous China",
+      "sku": "MP-TOI-2"
+    },
+    {
+      "id": "tl-toilet-3",
+      "name": "Toilet Model 3 – Premium One-Piece",
+      "category": "toilets",
+      "categoryName": "Toilets \u0026 Sanitaryware",
+      "image": "assets/images/toilets/toilet (3).jpg",
+      "price": 35000,
+      "unit": "pc",
+      "format": "560 x 380 mm",
+      "boxCoverage": "One-Piece Unit + Soft-Close Seat",
+      "finish": "High-Gloss White",
+      "material": "Vitreous China",
+      "sku": "MP-TOI-3"
+    },
+    {
+      "id": "tl-scrapper",
+      "name": "Toilet Scrapper – Heavy-Duty Stainless Steel",
+      "category": "toilets",
+      "categoryName": "Toilets \u0026 Sanitaryware",
+      "image": "assets/images/toilets/toilet-scrapper.jpg",
+      "price": 1200,
+      "unit": "pc",
+      "format": "120 mm",
+      "boxCoverage": "Single Scrapper",
+      "finish": "Brushed Stainless",
+      "material": "SUS304 Steel",
+      "sku": "MP-TOI-SCRAP"
     }
   ]
 }
