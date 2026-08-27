@@ -1520,8 +1520,103 @@
       transform: translateY(0);
     }
 
+    /* ===== 3D INTERACTIVE TILE TILT & GLOSS SPECULAR LIGHTING ===== */
+    .retail-product-card,
+    .ctm-cat-card,
     .showroom-photo-card {
-      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+      position: relative;
+      will-change: transform;
+    }
+
+    /* Dynamic Gloss Specular Reflection Sheen */
+    .card-glint-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      mix-blend-mode: overlay;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.38) 0%, rgba(245, 197, 66, 0.16) 35%, rgba(0, 0, 0, 0) 70%);
+    }
+
+    .retail-product-card:hover .card-glint-overlay,
+    .ctm-cat-card:hover .card-glint-overlay,
+    .showroom-photo-card:hover .card-glint-overlay {
+      opacity: 1;
+    }
+
+    /* 3D Depth Layering */
+    .retail-product-card .product-sku-tag {
+      transform: translateZ(20px);
+      transition: transform 0.2s ease;
+    }
+
+    .retail-product-card .product-price-kes {
+      transform: translateZ(16px);
+      transition: transform 0.2s ease;
+    }
+
+    .retail-product-card .product-image-wrap img {
+      transform: translateZ(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .retail-product-card:hover .product-sku-tag {
+      transform: translateZ(30px) scale(1.05);
+    }
+
+    .retail-product-card:hover .product-price-kes {
+      transform: translateZ(24px);
+      text-shadow: 0 4px 14px rgba(212, 160, 23, 0.45);
+    }
+
+    /* ===== 3D FLOATING HERO PARALLAX ===== */
+    .ctm-hero-banner {
+      perspective: 1200px;
+    }
+
+    .hero-slider-wrap {
+      transform-style: preserve-3d;
+    }
+
+    .hero-slide-container {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-slide-text {
+      transform: translateZ(35px);
+      transition: transform 0.25s ease;
+    }
+
+    .hero-slide-text h2 {
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-image-frame {
+      transform-style: preserve-3d;
+      transform: translateZ(20px);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-img-main {
+      transform: translateZ(40px);
+      filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.7));
+      transition: transform 0.3s ease;
+      animation: float3d 5s ease-in-out infinite;
+    }
+
+    @keyframes float3d {
+      0%, 100% {
+        transform: translateZ(40px) translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateZ(55px) translateY(-8px) rotate(1deg);
+      }
     }
   </style>
 </head>
@@ -2644,6 +2739,9 @@
       if (typeof initScrollReveal === 'function') {
         initScrollReveal();
       }
+      if (typeof init3DTiltEffects === 'function') {
+        init3DTiltEffects();
+      }
     }
 
     function expandCatalogAll() {
@@ -2830,6 +2928,94 @@
 
     document.addEventListener('DOMContentLoaded', initScrollReveal);
     initScrollReveal();
+
+    // ===== 3D INTERACTIVE TILE TILT & GLINT LIGHTING CONTROLLER =====
+    function init3DTiltEffects() {
+      const isTouch = window.matchMedia('(hover: none)').matches;
+      const cards = document.querySelectorAll('.retail-product-card, .ctm-cat-card, .showroom-photo-card');
+
+      cards.forEach(card => {
+        if (!card.querySelector('.card-glint-overlay')) {
+          const glint = document.createElement('div');
+          glint.className = 'card-glint-overlay';
+          card.appendChild(glint);
+        }
+
+        if (!isTouch && !card.dataset.has3d) {
+          card.dataset.has3d = 'true';
+          card.addEventListener('mousemove', handleCardMouseMove);
+          card.addEventListener('mouseleave', handleCardMouseLeave);
+        }
+      });
+
+      const heroBanner = document.getElementById('heroBanner');
+      if (heroBanner && !isTouch && !heroBanner.dataset.has3d) {
+        heroBanner.dataset.has3d = 'true';
+        heroBanner.addEventListener('mousemove', handleHeroMouseMove);
+        heroBanner.addEventListener('mouseleave', handleHeroMouseLeave);
+      }
+    }
+
+    function handleCardMouseMove(e) {
+      const card = this;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotateX = ((y - centerY) / centerY) * -12; // Max 12deg tilt
+      const rotateY = ((x - centerX) / centerX) * 12;
+
+      card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`;
+      
+      const glint = card.querySelector('.card-glint-overlay');
+      if (glint) {
+        const glintX = (x / rect.width) * 100;
+        const glintY = (y / rect.height) * 100;
+        glint.style.background = `radial-gradient(circle at ${glintX}% ${glintY}%, rgba(255, 255, 255, 0.42) 0%, rgba(245, 197, 66, 0.18) 35%, rgba(0, 0, 0, 0) 70%)`;
+      }
+    }
+
+    function handleCardMouseLeave() {
+      const card = this;
+      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      card.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease';
+      setTimeout(() => {
+        card.style.transition = '';
+      }, 400);
+    }
+
+    function handleHeroMouseMove(e) {
+      const banner = this;
+      const rect = banner.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotX = ((y - centerY) / centerY) * -6;
+      const rotY = ((x - centerX) / centerX) * 6;
+
+      const activeSlide = banner.querySelector('.hero-slide.active .hero-slide-container');
+      if (activeSlide) {
+        activeSlide.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      }
+    }
+
+    function handleHeroMouseLeave() {
+      const activeSlide = this.querySelector('.hero-slide.active .hero-slide-container');
+      if (activeSlide) {
+        activeSlide.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+        activeSlide.style.transition = 'transform 0.5s ease-out';
+        setTimeout(() => { activeSlide.style.transition = ''; }, 500);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init3DTiltEffects);
+    init3DTiltEffects();
 
     // ===== MOBILE NAV DRAWER =====
     function openNavDrawer() {
