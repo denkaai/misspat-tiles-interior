@@ -1195,6 +1195,334 @@
       .ctm-quote-btn { padding: 0.4rem 0.5rem; font-size: 0.75rem; }
       .mobile-menu-btn { font-size: 0.72rem; padding: 0.35rem 0.45rem; }
     }
+    /* ===== SKELETON LOADING SCREENS (Feature 7) ===== */
+    @keyframes skeletonShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.5s infinite ease-in-out;
+      border-radius: 4px;
+    }
+
+    .skeleton-card {
+      background: #0B132B;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    }
+
+    .skeleton-img {
+      width: 100%;
+      height: 200px;
+    }
+
+    .skeleton-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .skeleton-badge {
+      width: 65px;
+      height: 14px;
+    }
+
+    .skeleton-title {
+      width: 88%;
+      height: 18px;
+    }
+
+    .skeleton-title-sub {
+      width: 55%;
+      height: 15px;
+    }
+
+    .skeleton-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin: 0.35rem 0;
+    }
+
+    .skeleton-spec-row {
+      width: 100%;
+      height: 12px;
+    }
+
+    .skeleton-price {
+      width: 48%;
+      height: 22px;
+      margin-top: 0.3rem;
+    }
+
+    .skeleton-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding-top: 0.6rem;
+    }
+
+    .skeleton-btn {
+      height: 38px;
+      border-radius: 4px;
+    }
+
+    /* ===== SCROLL REVEAL ANIMATIONS (Feature 4) ===== */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== PRODUCT IMAGE LIGHTBOX (Feature 5) ===== */
+    .product-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      box-sizing: border-box;
+    }
+
+    .product-lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 10, 20, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: lightboxFadeIn 0.25s ease-out;
+    }
+
+    .lightbox-content {
+      position: relative;
+      z-index: 2;
+      background: #0B132B;
+      border: 1px solid rgba(212, 160, 23, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 160, 23, 0.2);
+      border-radius: 14px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      animation: lightboxScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-close-btn:hover {
+      background: #DC2626;
+      border-color: #DC2626;
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    .lightbox-image-wrap {
+      width: 100%;
+      background: #050B16;
+      min-height: 300px;
+      max-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1.25rem;
+      box-sizing: border-box;
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .lightbox-image-wrap.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .lightbox-image-wrap img {
+      max-width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-image-wrap.is-zoomed img {
+      transform: scale(1.65);
+    }
+
+    .lightbox-meta {
+      padding: 1.35rem 1.6rem;
+      background: #0B132B;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-meta-badge {
+      font-family: var(--font-mono, monospace);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #F5C542;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-heading, sans-serif);
+      font-size: 1.3rem;
+      color: #FFFFFF;
+      margin: 0 0 0.4rem 0;
+      line-height: 1.3;
+    }
+
+    .lightbox-specs-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #94A3B8;
+      margin-bottom: 1.15rem;
+    }
+
+    .lightbox-sep {
+      color: #475569;
+    }
+
+    .lightbox-price-highlight {
+      color: #F5C542;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lightbox-cart-btn {
+      flex: 1;
+      min-width: 160px;
+      background: linear-gradient(135deg, #D4A017 0%, #F5C542 100%);
+      color: #061221;
+      font-weight: 800;
+      padding: 0.85rem 1.5rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 16px rgba(212, 160, 23, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .lightbox-cart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 160, 23, 0.5);
+    }
+
+    .lightbox-zoom-full {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #E2E8F0;
+      font-weight: 600;
+      padding: 0.85rem 1.25rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-zoom-full:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+    }
+
+    @keyframes lightboxFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes lightboxScaleUp {
+      from { opacity: 0; transform: scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Hover zoom badge on product card images */
+    .product-image-wrap {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product-image-wrap::after {
+      content: "🔍 Zoom";
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(6, 18, 33, 0.82);
+      backdrop-filter: blur(4px);
+      color: #F8FAFC;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .retail-product-card:hover .product-image-wrap::after,
+    .showroom-photo-card:hover .product-image-wrap::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .showroom-photo-card {
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1472,7 +1800,7 @@
   </div>
 
   <!-- ===== 4. SHOP BY CATEGORY — CTM 10-Card Grid ===== -->
-  <section id="categories-grid" class="ctm-shop-category-section">
+  <section id="categories-grid" class="ctm-shop-category-section reveal-on-scroll">
     <div class="container">
       <div class="section-title-row">
         <h2>Shop By Category</h2>
@@ -1524,7 +1852,7 @@
   </section>
 
   <!-- ===== 5. FULL PRODUCT CATALOG (BLUE & GOLD LUXURY THEME) ===== -->
-  <section id="inventory" class="catalog-section">
+  <section id="inventory" class="catalog-section reveal-on-scroll">
     <div class="container">
       <div class="catalog-header-bar">
         <div>
@@ -1553,18 +1881,115 @@
         <button class="filter-tab-btn" data-filter="anti-twist">Anti-Twist</button>
       </div>
       <div id="dynamicCatalogGrid" class="products-grid-catalog">
-        <div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem;">
-          <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
-          <div style="width: 40px; height: 40px; border: 3px solid rgba(212, 160, 23, 0.2); border-top-color: #F5C542; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
-          <h3 style="color: var(--brand-gold); font-family: var(--font-heading); margin-bottom: 0.5rem;">Loading Catalog...</h3>
-          <p style="color: #94A3B8; font-size: 0.9rem;">Fetching the latest inventory from Karuguru Junction...</p>
+        <!-- Skeleton Loading Placeholders (Feature 7) -->
+        <div class="skeleton-card">
+          <div class="skeleton-shimmer skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-shimmer skeleton-badge"></div>
+            <div class="skeleton-shimmer skeleton-title"></div>
+            <div class="skeleton-shimmer skeleton-title-sub"></div>
+            <div class="skeleton-specs">
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+            </div>
+            <div class="skeleton-shimmer skeleton-price"></div>
+            <div class="skeleton-btn-row">
+              <div class="skeleton-shimmer skeleton-btn"></div>
+              <div class="skeleton-shimmer skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-shimmer skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-shimmer skeleton-badge"></div>
+            <div class="skeleton-shimmer skeleton-title"></div>
+            <div class="skeleton-shimmer skeleton-title-sub"></div>
+            <div class="skeleton-specs">
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+            </div>
+            <div class="skeleton-shimmer skeleton-price"></div>
+            <div class="skeleton-btn-row">
+              <div class="skeleton-shimmer skeleton-btn"></div>
+              <div class="skeleton-shimmer skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-shimmer skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-shimmer skeleton-badge"></div>
+            <div class="skeleton-shimmer skeleton-title"></div>
+            <div class="skeleton-shimmer skeleton-title-sub"></div>
+            <div class="skeleton-specs">
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+            </div>
+            <div class="skeleton-shimmer skeleton-price"></div>
+            <div class="skeleton-btn-row">
+              <div class="skeleton-shimmer skeleton-btn"></div>
+              <div class="skeleton-shimmer skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-shimmer skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-shimmer skeleton-badge"></div>
+            <div class="skeleton-shimmer skeleton-title"></div>
+            <div class="skeleton-shimmer skeleton-title-sub"></div>
+            <div class="skeleton-specs">
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+            </div>
+            <div class="skeleton-shimmer skeleton-price"></div>
+            <div class="skeleton-btn-row">
+              <div class="skeleton-shimmer skeleton-btn"></div>
+              <div class="skeleton-shimmer skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-shimmer skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-shimmer skeleton-badge"></div>
+            <div class="skeleton-shimmer skeleton-title"></div>
+            <div class="skeleton-shimmer skeleton-title-sub"></div>
+            <div class="skeleton-specs">
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+            </div>
+            <div class="skeleton-shimmer skeleton-price"></div>
+            <div class="skeleton-btn-row">
+              <div class="skeleton-shimmer skeleton-btn"></div>
+              <div class="skeleton-shimmer skeleton-btn"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-shimmer skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-shimmer skeleton-badge"></div>
+            <div class="skeleton-shimmer skeleton-title"></div>
+            <div class="skeleton-shimmer skeleton-title-sub"></div>
+            <div class="skeleton-specs">
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+              <div class="skeleton-shimmer skeleton-spec-row"></div>
+            </div>
+            <div class="skeleton-shimmer skeleton-price"></div>
+            <div class="skeleton-btn-row">
+              <div class="skeleton-shimmer skeleton-btn"></div>
+              <div class="skeleton-shimmer skeleton-btn"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== 6. REAL SHOWROOM GALLERY ===== -->
-  <section id="gallery" class="real-showroom-section">
+  <section id="gallery" class="real-showroom-section reveal-on-scroll">
     <div class="container">
       <div style="margin-bottom:1.5rem;">
         <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--brand-gold-dark); text-transform:uppercase; letter-spacing:0.05em;">
@@ -1578,44 +2003,44 @@
         </p>
       </div>
       <div class="showroom-photo-grid">
-        <div class="showroom-photo-card">
-          <img src="assets/images/site/about.jpg" alt="MissPat Showroom Counter & Displays" loading="lazy">
-          <div class="showroom-photo-label">Showroom Sales & Display Desk</div>
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/site/about.jpg', 'Showroom Sales &amp; Display Desk • Karuguru Junction')" title="Click to view full photo">
+          <img src="assets/images/site/about.jpg" alt="MissPat Showroom Counter &amp; Displays" loading="lazy">
+          <div class="showroom-photo-label">Showroom Sales &amp; Display Desk</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/site/installation.jpg', 'Live Site Tile Installation • Ruiru Kamakis')" title="Click to view full photo">
           <img src="assets/images/site/installation.jpg" alt="Live Site Tile Installation" loading="lazy">
           <div class="showroom-photo-label">Live Site Tile Installation</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/site/hero-2.jpg', 'Large Format Porcelain Slabs (60×120 &amp; 80×80cm)')" title="Click to view full photo">
           <img src="assets/images/site/hero-2.jpg" alt="Large Format Porcelain Slabs" loading="lazy">
           <div class="showroom-photo-label">Large Format Porcelain Slabs</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/site/hero-3.jpg', 'Bookmatched Marble-Look Wall Panel Display')" title="Click to view full photo">
           <img src="assets/images/site/hero-3.jpg" alt="Bookmatched Marble Wall Slab" loading="lazy">
           <div class="showroom-photo-label">Marble-Look Wall Display</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/site/hero-4.jpg', 'Tempered Glass Corner Shower Enclosure Setup')" title="Click to view full photo">
           <img src="assets/images/site/hero-4.jpg" alt="Corner Shower Enclosure" loading="lazy">
           <div class="showroom-photo-label">Glass Shower Enclosures</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/site/hero-7.webp', 'Luxury Fluted Bathroom Vanity Setup &amp; Mirror')" title="Click to view full photo">
           <img src="assets/images/site/hero-7.webp" alt="Bathroom Vanity Setup" loading="lazy">
           <div class="showroom-photo-label">Luxury Bathroom Vanity Setup</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/gallery/floor-tile (3).jpg', 'Completed Living Room Floor Installation')" title="Click to view full photo">
           <img src="assets/images/gallery/floor-tile (3).jpg" alt="Completed Floor" loading="lazy">
           <div class="showroom-photo-label">Completed Living Room Floor</div>
         </div>
-        <div class="showroom-photo-card">
+        <div class="showroom-photo-card" onclick="openShowroomLightbox('assets/images/gallery/sinks.jpg', 'SUS304 Stainless Kitchen Sinks &amp; Mixer Taps')" title="Click to view full photo">
           <img src="assets/images/gallery/sinks.jpg" alt="Kitchen Sinks Section" loading="lazy">
-          <div class="showroom-photo-label">Stainless Kitchen Sinks & Taps</div>
+          <div class="showroom-photo-label">Stainless Kitchen Sinks &amp; Taps</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== 7. TILE ADHESIVE SECTION (GripMaster — Matshepo Africa) ===== -->
-  <section style="padding:3rem 0; background:#071526; border-bottom:1px solid rgba(212, 160, 23, 0.25);">
+  <section style="padding:3rem 0; background:#071526; border-bottom:1px solid rgba(212, 160, 23, 0.25);" class="reveal-on-scroll">
     <div class="container">
       <div style="font-family:var(--font-mono); font-size:0.75rem; font-weight:800; color:#F5C542; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.35rem;">
         Matshepo Africa Adhesive Supply
@@ -1625,17 +2050,17 @@
       </h2>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem; max-width:880px;">
         <div class="retail-product-card">
-          <div class="product-image-wrap">
+          <div class="product-image-wrap" onclick="openProductLightbox({name:'GripMaster Quality Ceramic &amp; Porcelain Tile Adhesive (25kg)',categoryName:'Tile Adhesive — Matshepo Africa',price:1050,unit:'bag',image:'assets/images/gallery/tile-adhesive-2.jpg',sku:'MP-ADH-GRIP-CERAMIC',id:'adh-grip-ceramic'})" title="Click to view &amp; zoom">
             <img src="assets/images/gallery/tile-adhesive-2.jpg" alt="GripMaster Quality Adhesives Range 25kg" loading="lazy">
             <span class="product-sku-tag">MP-ADH-GRIP-CERAMIC</span>
           </div>
           <div class="product-card-body">
             <div class="product-category-label">Tile Adhesive — Matshepo Africa</div>
-            <h3 class="product-card-title">GripMaster Quality Ceramic & Porcelain Tile Adhesive (25kg)</h3>
+            <h3 class="product-card-title">GripMaster Quality Ceramic &amp; Porcelain Tile Adhesive (25kg)</h3>
             <ul class="product-specs-list">
               <li><span>Weight:</span> <strong>25kg Heavy-Duty Bag</strong></li>
               <li><span>Coverage:</span> <strong>~5 m² per bag</strong></li>
-              <li><span>Formulation:</span> <strong>High Bond Ceramic & Porcelain Grade</strong></li>
+              <li><span>Formulation:</span> <strong>High Bond Ceramic &amp; Porcelain Grade</strong></li>
               <li><span>Brand:</span> <strong>Matshepo Africa</strong></li>
             </ul>
             <div class="product-price-row">
@@ -1645,11 +2070,11 @@
               </div>
             </div>
             <div class="product-btn-row">
-              <button class="btn-add" onclick="window.misspatCart && window.misspatCart.addItem({id:'adh-grip-ceramic',name:'GripMaster Ceramic 25kg',price:1050,unit:'bag',image:'assets/images/gallery/tile-adhesive-2.jpg',category:'floortiles'})">
+              <button class="btn-add" onclick="window.misspatCart &amp;&amp; window.misspatCart.addItem({id:'adh-grip-ceramic',name:'GripMaster Ceramic 25kg',price:1050,unit:'bag',image:'assets/images/gallery/tile-adhesive-2.jpg',category:'floortiles'})">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 + Trolley
               </button>
-              <button class="btn-checkout" onclick="window.misspatCart && window.misspatCart.addItem({id:'adh-grip-ceramic',name:'GripMaster Ceramic 25kg',price:1050,unit:'bag',image:'assets/images/gallery/tile-adhesive-2.jpg',category:'floortiles'}); window.location.href='cart.html';">
+              <button class="btn-checkout" onclick="window.misspatCart &amp;&amp; window.misspatCart.addItem({id:'adh-grip-ceramic',name:'GripMaster Ceramic 25kg',price:1050,unit:'bag',image:'assets/images/gallery/tile-adhesive-2.jpg',category:'floortiles'}); window.location.href='cart.html';">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 Checkout →
               </button>
@@ -1658,7 +2083,7 @@
         </div>
 
         <div class="retail-product-card">
-          <div class="product-image-wrap">
+          <div class="product-image-wrap" onclick="openProductLightbox({name:'GripMaster Plus Porcelain Tile Adhesive (25kg)',categoryName:'Tile Adhesive — Matshepo Africa',price:1150,unit:'bag',image:'assets/images/site/tile-adhesive.jpg',sku:'MP-ADH-GRIP-PLUS',id:'adh-grip-plus'})" title="Click to view &amp; zoom">
             <img src="assets/images/tile-adhesive.jpg" alt="GripMaster Plus Porcelain Tile Adhesive 25kg" loading="lazy">
             <span class="product-sku-tag">MP-ADH-GRIP-PLUS</span>
           </div>
@@ -1678,11 +2103,11 @@
               </div>
             </div>
             <div class="product-btn-row">
-              <button class="btn-add" onclick="window.misspatCart && window.misspatCart.addItem({id:'adh-grip-plus',name:'GripMaster Plus 25kg',price:1150,unit:'bag',image:'assets/images/site/tile-adhesive.jpg',category:'floortiles'})">
+              <button class="btn-add" onclick="window.misspatCart &amp;&amp; window.misspatCart.addItem({id:'adh-grip-plus',name:'GripMaster Plus 25kg',price:1150,unit:'bag',image:'assets/images/site/tile-adhesive.jpg',category:'floortiles'})">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 + Trolley
               </button>
-              <button class="btn-checkout" onclick="window.misspatCart && window.misspatCart.addItem({id:'adh-grip-plus',name:'GripMaster Plus 25kg',price:1150,unit:'bag',image:'assets/images/site/tile-adhesive.jpg',category:'floortiles'}); window.location.href='cart.html';">
+              <button class="btn-checkout" onclick="window.misspatCart &amp;&amp; window.misspatCart.addItem({id:'adh-grip-plus',name:'GripMaster Plus 25kg',price:1150,unit:'bag',image:'assets/images/site/tile-adhesive.jpg',category:'floortiles'}); window.location.href='cart.html';">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 Checkout →
               </button>
@@ -1694,7 +2119,7 @@
   </section>
 
   <!-- ===== 9. CLEAN LOCATION & GOOGLE MAPS SECTION (Screenshot 1 Fix) ===== -->
-  <section id="contact-map" class="contact-map-section">
+  <section id="contact-map" class="contact-map-section reveal-on-scroll">
     <div class="container">
       <div class="contact-header-bar">
         <h2>📍 Showroom Location & Map</h2>
@@ -1727,7 +2152,7 @@
   </section>
 
   <!-- ===== FREQUENTLY ASKED QUESTIONS ===== -->
-  <section id="faq" style="padding:3.5rem 0; background:#FFFFFF;">
+  <section id="faq" style="padding:3.5rem 0; background:#FFFFFF;" class="reveal-on-scroll">
     <div class="container">
       <div style="text-align:center; margin-bottom:2rem;">
         <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--brand-gold-dark); text-transform:uppercase; letter-spacing:0.08em;">Customer Support</div>
@@ -1819,7 +2244,7 @@
   </section>
 
   <!-- ===== SOCIAL MEDIA FOLLOW STRIP ===== -->
-  <section class="social-follow-strip">
+  <section class="social-follow-strip reveal-on-scroll">
     <div class="container">
       <div style="font-family:var(--font-mono); font-size:0.75rem; font-weight:800; color:#F5C542; text-transform:uppercase; letter-spacing:0.08em;">Stay Connected</div>
       <h2 style="font-family:var(--font-heading); font-size:1.85rem; color:#FFFFFF; margin-top:0.25rem;">Follow MissPat Tiles & Interiors</h2>
@@ -1900,7 +2325,7 @@
   </section>
 
   <!-- ===== 10. MODES OF PAYMENT STRIP (Screenshot 2) ===== -->
-  <section class="payment-methods-strip">
+  <section class="payment-methods-strip reveal-on-scroll">
     <div class="container">
       <div class="payment-methods-title">ACCEPTED MODES OF PAYMENT</div>
       <div class="payment-logos-row">
@@ -2163,7 +2588,7 @@
       } else {
         container.innerHTML = itemsToDisplay.map(p => `
           <div class="retail-product-card" data-category="${p.category}" id="${p.id}">
-            <div class="product-image-wrap">
+            <div class="product-image-wrap" onclick="openProductLightbox(${JSON.stringify(p).replace(/"/g,'&quot;')})" title="Click to view &amp; zoom image">
               <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null; this.src='assets/images/site/hero.jpg';">
               <span class="product-sku-tag">${p.sku || 'MISSPAT'}</span>
             </div>
@@ -2217,6 +2642,10 @@
       } else {
         loadMoreContainer.style.display = 'none';
       }
+
+      if (typeof initScrollReveal === 'function') {
+        initScrollReveal();
+      }
     }
 
     function expandCatalogAll() {
@@ -2258,7 +2687,152 @@
     }, 4500);
   </script>
   <script src="assets/js/main.js"></script>
+
+  <!-- ===== PRODUCT & GALLERY IMAGE LIGHTBOX MODAL (Feature 5) ===== -->
+  <div id="productLightbox" class="product-lightbox" role="dialog" aria-modal="true" aria-hidden="true" onclick="closeProductLightbox(event)">
+    <div class="lightbox-overlay"></div>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close-btn" onclick="closeProductLightbox()" aria-label="Close image preview">✕</button>
+      <div class="lightbox-image-wrap" id="lightboxImageWrap" onclick="toggleLightboxFullZoom()" title="Click image to toggle zoom">
+        <img id="lightboxImg" src="" alt="Enlarged preview">
+      </div>
+      <div class="lightbox-meta">
+        <div class="lightbox-meta-badge" id="lightboxCategory">MISSPAT SHOWROOM</div>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <div class="lightbox-specs-row" id="lightboxSpecsRow">
+          <span id="lightboxSku"></span>
+          <span class="lightbox-sep" id="lightboxSep">•</span>
+          <span id="lightboxPrice" class="lightbox-price-highlight"></span>
+        </div>
+        <div class="lightbox-actions" id="lightboxActions">
+          <button class="lightbox-cart-btn" id="lightboxCartBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            + Add to Trolley
+          </button>
+          <button class="lightbox-zoom-full" onclick="toggleLightboxFullZoom()">🔍 Toggle Zoom</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // ===== PRODUCT & GALLERY IMAGE LIGHTBOX (Feature 5) =====
+    let currentLightboxProduct = null;
+
+    function openProductLightbox(product) {
+      if (!product) return;
+      currentLightboxProduct = product;
+
+      const modal = document.getElementById('productLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cat = document.getElementById('lightboxCategory');
+      const title = document.getElementById('lightboxTitle');
+      const sku = document.getElementById('lightboxSku');
+      const price = document.getElementById('lightboxPrice');
+      const cartBtn = document.getElementById('lightboxCartBtn');
+      const specsRow = document.getElementById('lightboxSpecsRow');
+      const actions = document.getElementById('lightboxActions');
+      const wrap = document.getElementById('lightboxImageWrap');
+
+      if (modal && img) {
+        img.src = product.image || 'assets/images/site/hero.jpg';
+        img.alt = product.name || 'Product Image';
+        if (cat) cat.textContent = product.categoryName || 'MissPat Product';
+        if (title) title.textContent = product.name || '';
+        if (sku) sku.textContent = product.sku ? `SKU: ${product.sku}` : '';
+        if (price) price.textContent = product.price ? `KES ${Number(product.price).toLocaleString()}${product.unit ? ' / ' + product.unit : ''}` : '';
+        
+        if (specsRow) specsRow.style.display = 'flex';
+        if (actions) actions.style.display = 'flex';
+
+        if (cartBtn) {
+          cartBtn.onclick = function() {
+            if (typeof addToCartOnly === 'function') {
+              addToCartOnly(product);
+              closeProductLightbox();
+            } else if (window.misspatCart) {
+              window.misspatCart.addItem(product);
+              closeProductLightbox();
+            }
+          };
+        }
+
+        if (wrap) wrap.classList.remove('is-zoomed');
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function openShowroomLightbox(imgSrc, caption) {
+      const modal = document.getElementById('productLightbox');
+      const img = document.getElementById('lightboxImg');
+      const cat = document.getElementById('lightboxCategory');
+      const title = document.getElementById('lightboxTitle');
+      const specsRow = document.getElementById('lightboxSpecsRow');
+      const actions = document.getElementById('lightboxActions');
+      const wrap = document.getElementById('lightboxImageWrap');
+
+      if (modal && img) {
+        img.src = imgSrc;
+        img.alt = caption || 'Showroom Photo';
+        if (cat) cat.textContent = 'Karuguru Junction Showroom';
+        if (title) title.textContent = caption || 'Showroom Photo';
+        if (specsRow) specsRow.style.display = 'none';
+        if (actions) actions.style.display = 'none';
+
+        if (wrap) wrap.classList.remove('is-zoomed');
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeProductLightbox(e) {
+      if (e && e.target && e.target.closest && e.target.closest('.lightbox-content') && !e.target.closest('.lightbox-close-btn')) {
+        return;
+      }
+      const modal = document.getElementById('productLightbox');
+      if (modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function toggleLightboxFullZoom() {
+      const wrap = document.getElementById('lightboxImageWrap');
+      if (wrap) wrap.classList.toggle('is-zoomed');
+    }
+
+    // ===== SCROLL REVEAL OBSERVER (Feature 4) =====
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal-on-scroll:not(.is-revealed)');
+      if (!targets.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('is-revealed'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      targets.forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', initScrollReveal);
+    initScrollReveal();
+
     // ===== MOBILE NAV DRAWER =====
     function openNavDrawer() {
       document.getElementById('navDrawer').classList.add('open');
@@ -2271,7 +2845,10 @@
       document.body.style.overflow = '';
     }
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeNavDrawer();
+      if (e.key === 'Escape') {
+        closeNavDrawer();
+        closeProductLightbox();
+      }
     });
 
     // ===== MOBILE SEARCH TOGGLE =====
