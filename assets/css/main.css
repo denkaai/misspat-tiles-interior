@@ -195,6 +195,21 @@ button {
   letter-spacing: 0.05em;
 }
 
+/* Slogan Tagline */
+.brand-tagline {
+  font-family: var(--font-body); /* Inter */
+  font-size: 0.75rem;
+  color: var(--text-muted); /* grout‑grey / muted charcoal */
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-left: 0.4rem;
+}
+
+@media (max-width: 480px) {
+  .brand-tagline { display: none; }
+}
+
 /* Header Search */
 .header-search {
   flex: 1;
