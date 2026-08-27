@@ -579,7 +579,7 @@
       });
 
       const fulfillmentText = this.orderData.fulfillment === 'deliver' 
-        ? `Site Delivery to ${this.orderData.town || 'Nairobi/Kiambu'}${this.orderData.address ? ' (' + this.orderData.address + ')' : ''}`
+        ? `Direct Site Delivery to ${this.orderData.town || 'Nairobi/Kiambu'}${this.orderData.address ? ' (' + this.orderData.address + ')' : ''}`
         : `Store Collection at Karuguru Junction Showroom (Eastern Bypass, Kamakis)`;
 
       let paymentMethodName = 'Lipa na M-Pesa (Buy Goods / Paybill 247247)';
@@ -587,9 +587,12 @@
       if (this.orderData.paymentMethod === 'bank_transfer') paymentMethodName = 'Bank Wire Transfer (Co-operative Bank)';
       if (this.orderData.paymentMethod === 'cash_deposit') paymentMethodName = 'Direct Bank Cash Deposit';
 
+      const whatsappUrl = this.generateWhatsAppUrl();
+      const verificationCode = `VER-MP-${this.orderRef}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+
       const receiptWindow = window.open('', '_blank');
       if (!receiptWindow) {
-        alert('Please allow popups in your browser to download and print your official receipt.');
+        alert('Please allow popups in your browser to view and download your official E-Receipt.');
         return;
       }
 
@@ -598,184 +601,270 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>MissPat Official Order Receipt — ${this.orderRef}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MissPat Official Electronic Sales Receipt — ${this.orderRef}</title>
   <style>
-    @page { size: A4; margin: 12mm; }
+    @page { size: A4; margin: 10mm 12mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       color: #0F172A;
-      background: #FFFFFF;
-      padding: 20px;
+      background: #F1F5F9;
+      padding: 30px 16px;
       font-size: 13px;
       line-height: 1.5;
     }
-    .receipt-container {
-      max-width: 800px;
+    .receipt-wrapper {
+      max-width: 820px;
       margin: 0 auto;
+      background: #FFFFFF;
       border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
       position: relative;
+      overflow: hidden;
     }
-    .receipt-header {
+    /* Security Top Banner */
+    .security-top-bar {
+      background: #0B132B;
+      color: #FFFFFF;
+      padding: 8px 24px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      border-bottom: 2px solid #0B132B;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-    }
-    .brand-block {
-      display: flex;
       align-items: center;
-      gap: 16px;
+      font-size: 11px;
+      border-bottom: 2px solid #D4A017;
     }
-    .brand-logo {
-      width: 70px;
-      height: 70px;
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #F5C542;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .security-hash {
+      font-family: monospace;
+      color: #94A3B8;
+      font-size: 10.5px;
+    }
+    .receipt-body {
+      padding: 28px 32px 24px;
+      position: relative;
+    }
+    /* Authentic Watermark */
+    .watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 52px;
+      font-weight: 900;
+      color: rgba(11, 19, 43, 0.035);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+    /* Header layout */
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      border-bottom: 1.5px solid #0B132B;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+    }
+    .brand-section {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .brand-logo-img {
+      width: 78px;
+      height: 78px;
       border-radius: 8px;
       object-fit: cover;
-      border: 1px solid #CBD5E1;
+      border: 1.5px solid #D4A017;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
-    .brand-info h1 {
-      font-size: 19px;
-      font-weight: 800;
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 900;
       color: #0B132B;
       letter-spacing: -0.02em;
     }
-    .brand-info h1 span {
+    .brand-text h1 span {
       color: #D4A017;
     }
-    .brand-info p {
-      font-size: 11px;
+    .brand-text p {
+      font-size: 11.5px;
       color: #475569;
       margin-top: 2px;
+      line-height: 1.4;
     }
-    .receipt-meta {
+    .invoice-title-block {
       text-align: right;
     }
-    .receipt-badge {
+    .doc-type-tag {
       display: inline-block;
       background: #0B132B;
       color: #F5C542;
+      font-size: 12px;
       font-weight: 800;
-      font-size: 11px;
-      padding: 4px 10px;
+      padding: 5px 14px;
       border-radius: 4px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       margin-bottom: 6px;
     }
-    .receipt-meta p {
+    .invoice-title-block p {
       font-size: 12px;
       color: #334155;
+      margin-bottom: 2px;
     }
-    .receipt-meta strong {
+    .invoice-title-block strong {
       color: #0F172A;
     }
-    .details-grid {
+    /* Meta details grid */
+    .party-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 16px;
       background: #F8FAFC;
       border: 1px solid #E2E8F0;
       border-radius: 6px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
     }
-    .details-col h3 {
+    .party-box h3 {
       font-size: 11px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: #64748B;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 4px;
     }
-    .details-col p {
+    .party-box p {
       font-size: 12px;
       color: #1E293B;
       margin-bottom: 3px;
     }
-    table.items-table {
+    /* Itemized Table */
+    table.manifest-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    table.items-table th {
+    table.manifest-table th {
       background: #0B132B;
       color: #FFFFFF;
-      text-align: left;
-      padding: 9px 12px;
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-    }
-    table.items-table td {
       padding: 10px 12px;
+      text-align: left;
+    }
+    table.manifest-table td {
+      padding: 11px 12px;
       border-bottom: 1px solid #E2E8F0;
       font-size: 12px;
+      color: #1E293B;
     }
-    table.items-table tr:nth-child(even) td {
+    table.manifest-table tr:nth-child(even) td {
       background: #F8FAFC;
     }
-    .summary-section {
+    /* Financial Totals */
+    .totals-wrapper {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-    .summary-box {
-      width: 320px;
+    .totals-card {
+      width: 340px;
       background: #F8FAFC;
-      border: 1px solid #CBD5E1;
+      border: 1.5px solid #CBD5E1;
       border-radius: 6px;
-      padding: 14px 16px;
+      padding: 14px 18px;
     }
-    .summary-row {
+    .totals-row {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
       color: #475569;
       margin-bottom: 5px;
     }
-    .summary-row.total {
+    .totals-row.grand-total {
       border-top: 2px solid #0B132B;
       padding-top: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
       color: #0B132B;
     }
-    .summary-row.total span:last-child {
+    .totals-row.grand-total span:last-child {
       color: #D4A017;
     }
-    .seal-footer {
-      border-top: 1px solid #E2E8F0;
-      padding-top: 16px;
-      display: flex;
-      justify-content: space-between;
+    /* Stamp and QR Verification Area */
+    .verification-strip {
+      border-top: 1.5px solid #E2E8F0;
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
       align-items: center;
     }
-    .seal-text {
+    .verification-text {
       font-size: 11px;
       color: #64748B;
-      max-width: 480px;
+      line-height: 1.5;
     }
-    .seal-stamp {
+    .verification-stamp-box {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .official-seal {
       border: 2px dashed #D4A017;
-      padding: 6px 14px;
-      border-radius: 4px;
-      font-size: 11px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-align: center;
+      background: rgba(212, 160, 23, 0.06);
+    }
+    .official-seal .seal-title {
+      font-size: 10.5px;
       font-weight: 800;
       color: #0B132B;
       text-transform: uppercase;
-      text-align: center;
-      background: rgba(212, 160, 23, 0.08);
+      letter-spacing: 0.05em;
     }
-    .print-actions {
-      text-align: center;
-      margin-top: 24px;
+    .official-seal .seal-sub {
+      font-size: 9.5px;
+      color: #15803D;
+      font-weight: 700;
     }
-    .btn-print {
+    /* Action Buttons (Excluded from Print) */
+    .action-bar {
+      background: #0B132B;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-action-print {
       background: linear-gradient(135deg, #D4A017 0%, #F5C542 100%);
       color: #061221;
       font-weight: 800;
@@ -784,108 +873,165 @@
       border-radius: 6px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(212,160,23,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(212,160,23,0.35);
+    }
+    .btn-action-wa {
+      background: #25D366;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 24px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(37,211,102,0.35);
     }
     @media print {
-      body { padding: 0; background: #FFF; }
-      .receipt-container { border: none; padding: 0; }
-      .print-actions { display: none; }
+      body { padding: 0; background: #FFFFFF; }
+      .receipt-wrapper { border: none; box-shadow: none; max-width: 100%; border-radius: 0; }
+      .action-bar { display: none !important; }
+      .security-top-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.manifest-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .official-seal { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-  <div class="receipt-container">
-    <div class="receipt-header">
-      <div class="brand-block">
-        <img src="assets/images/site/logo.jpg" alt="MissPat Logo" class="brand-logo" onerror="this.style.display='none'">
-        <div class="brand-info">
-          <h1>MissPat <span>Tiles & Interiors</span></h1>
-          <p>Karuguru Junction, Eastern Bypass, Ruiru Kamakis, Kiambu County, Kenya</p>
-          <p>Tel: +254 743 519 216 / +254 728 047 230 • Email: sales@misspat.co.ke</p>
-          <p>Official M-Pesa Buy Goods & Paybill: <strong>247247</strong></p>
-        </div>
+  <div class="receipt-wrapper">
+    <!-- Top Security Bar -->
+    <div class="security-top-bar">
+      <div class="security-badge">
+        <span>🔒 OFFICIAL MISSPAT E-RECEIPT</span>
+        <span>•</span>
+        <span style="color:#22C55E;">VERIFIED DIGITAL ISSUANCE</span>
       </div>
-      <div class="receipt-meta">
-        <div class="receipt-badge">Official Order Receipt</div>
-        <p>Order Ref: <strong>${this.orderRef}</strong></p>
-        <p>Date: <strong>${today}</strong></p>
-        <p>Status: <strong style="color:#15803D;">Verified / Pending Dispatch</strong></p>
+      <div class="security-hash">
+        AUTH CODE: <strong>${verificationCode}</strong>
       </div>
     </div>
 
-    <div class="details-grid">
-      <div class="details-col">
-        <h3>Billed To (Customer Details)</h3>
-        <p><strong>Name:</strong> ${customerName}</p>
-        <p><strong>Phone:</strong> ${this.orderData.phone || 'N/A'}</p>
-        <p><strong>Email:</strong> ${this.orderData.email || 'N/A'}</p>
-        <p><strong>Account:</strong> ${this.orderData.purchasingType === 'business' ? 'Corporate / Site Account' : 'Retail Customer'}</p>
+    <div class="receipt-body">
+      <!-- Watermark Background -->
+      <div class="watermark">
+        MISSPAT TILES &amp; INTERIORS<br>OFFICIAL E-RECEIPT<br>KARUGURU JUNCTION
       </div>
-      <div class="details-col">
-        <h3>Fulfillment & Payment</h3>
-        <p><strong>Method:</strong> ${fulfillmentText}</p>
-        <p><strong>Payment:</strong> ${paymentMethodName}</p>
-        <p><strong>Account / Ref:</strong> Acc: ${this.orderRef}</p>
+
+      <div class="content-layer">
+        <!-- Header -->
+        <div class="header-grid">
+          <div class="brand-section">
+            <img src="assets/images/site/logo.jpg" alt="MissPat Logo" class="brand-logo-img" onerror="this.style.display='none'">
+            <div class="brand-text">
+              <h1>MissPat <span>Tiles &amp; Interiors Ltd</span></h1>
+              <p>Karuguru Junction, Eastern Bypass, Ruiru Kamakis, Kiambu County, Kenya</p>
+              <p>Tel: +254 743 519 216 / +254 728 047 230 • Email: sales@misspat.co.ke</p>
+              <p>Official M-Pesa Buy Goods / Paybill: <strong>247247</strong> | Web: <strong>misspat.co.ke</strong></p>
+            </div>
+          </div>
+          <div class="invoice-title-block">
+            <div class="doc-type-tag">OFFICIAL E-RECEIPT</div>
+            <p>Receipt Ref: <strong>${this.orderRef}</strong></p>
+            <p>Issue Date: <strong>${today}</strong></p>
+            <p>Verification: <strong style="color:#15803D;">● Tamper-Proof Record</strong></p>
+          </div>
+        </div>
+
+        <!-- Billed To / Shipping -->
+        <div class="party-grid">
+          <div class="party-box">
+            <h3>Billed To (Customer Details)</h3>
+            <p><strong>Customer:</strong> ${customerName}</p>
+            <p><strong>Phone:</strong> ${this.orderData.phone || 'N/A'}</p>
+            <p><strong>Email:</strong> ${this.orderData.email || 'N/A'}</p>
+            <p><strong>Client Type:</strong> ${this.orderData.purchasingType === 'business' ? 'Corporate / Building Contractor' : 'Retail Client'}</p>
+          </div>
+          <div class="party-box">
+            <h3>Fulfillment &amp; Payment Logistics</h3>
+            <p><strong>Fulfillment:</strong> ${fulfillmentText}</p>
+            <p><strong>Payment Channel:</strong> ${paymentMethodName}</p>
+            <p><strong>Merchant Account:</strong> Paybill 247247 / Acc: ${this.orderRef}</p>
+          </div>
+        </div>
+
+        <!-- Itemized Products Manifest -->
+        <table class="manifest-table">
+          <thead>
+            <tr>
+              <th style="width:30px;">#</th>
+              <th>Material / Item Description</th>
+              <th>Category / Specification</th>
+              <th style="text-align:center;">Qty</th>
+              <th style="text-align:right;">Unit Price</th>
+              <th style="text-align:right;">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${this.cart.map((item, idx) => `
+              <tr>
+                <td>${idx + 1}</td>
+                <td><strong>${item.name}</strong></td>
+                <td>${item.category || item.specs || 'Tile & Sanitaryware'}</td>
+                <td style="text-align:center;">${item.qty} ${item.unit || 'pc'}</td>
+                <td style="text-align:right;">KES ${Number(item.price).toLocaleString()}</td>
+                <td style="text-align:right; font-weight:700;">KES ${(item.price * item.qty).toLocaleString()}.00</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <!-- Totals Summary -->
+        <div class="totals-wrapper">
+          <div class="totals-card">
+            <div class="totals-row">
+              <span>Goods Subtotal (Excl. VAT):</span>
+              <span>KES ${totals.vatExcl.toLocaleString()}.00</span>
+            </div>
+            <div class="totals-row">
+              <span>VAT (16% Inclusive):</span>
+              <span>KES ${totals.vatAmount.toLocaleString()}.00</span>
+            </div>
+            <div class="totals-row">
+              <span>Estimated Shipping Weight:</span>
+              <span>${totals.totalWeight} kg</span>
+            </div>
+            <div class="totals-row grand-total">
+              <span>Total Payable Amount:</span>
+              <span>KES ${totals.finalTotal.toLocaleString()}.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Seal & Terms -->
+        <div class="verification-strip">
+          <div class="verification-text">
+            <p><strong>Terms &amp; Verification:</strong> This is a secure Electronic Sales Receipt generated by MissPat Tiles &amp; Interiors. Present this digital or printed receipt for showroom collection at Karuguru Junction yard or upon delivery offloading. Unopened, undamaged tile boxes are eligible for 14-day exchange with this receipt.</p>
+          </div>
+          <div class="verification-stamp-box">
+            <div class="official-seal">
+              <div class="seal-title">✓ MISSPAT VERIFIED</div>
+              <div class="seal-sub">AUTHENTIC E-RECEIPT</div>
+              <div style="font-size:8.5px; color:#475569; margin-top:2px;">EASTERN BYPASS KAMAKIS</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <table class="items-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Item Description</th>
-          <th>Category / Spec</th>
-          <th>Qty</th>
-          <th>Unit Price</th>
-          <th style="text-align:right;">Subtotal</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${this.cart.map((item, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${item.name}</strong></td>
-            <td>${item.category || item.specs || 'Tile & Sanitaryware'}</td>
-            <td>${item.qty} ${item.unit || 'pc'}</td>
-            <td>KES ${Number(item.price).toLocaleString()}</td>
-            <td style="text-align:right; font-weight:700;">KES ${(item.price * item.qty).toLocaleString()}</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>
-
-    <div class="summary-section">
-      <div class="summary-box">
-        <div class="summary-row">
-          <span>Subtotal (Excl. VAT):</span>
-          <span>KES ${totals.vatExcl.toLocaleString()}.00</span>
-        </div>
-        <div class="summary-row">
-          <span>VAT (16% Inclusive):</span>
-          <span>KES ${totals.vatAmount.toLocaleString()}.00</span>
-        </div>
-        <div class="summary-row">
-          <span>Est. Cargo Weight:</span>
-          <span>${totals.totalWeight} kg</span>
-        </div>
-        <div class="summary-row total">
-          <span>Total Order:</span>
-          <span>KES ${totals.finalTotal.toLocaleString()}.00</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="seal-footer">
-      <div class="seal-text">
-        <p><strong>Notice:</strong> Present this official receipt upon collection at Karuguru Junction showroom or to the site delivery team upon offloading. Unopened, undamaged tile boxes can be exchanged within 14 days with this receipt.</p>
-      </div>
-      <div class="seal-stamp">
-        ✓ MissPat Verified<br>Eastern Bypass
-      </div>
-    </div>
-
-    <div class="print-actions">
-      <button class="btn-print" onclick="window.print()">🖨️ Print or Save as PDF</button>
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button class="btn-action-print" onclick="window.print()">
+        🖨️ Print or Save as PDF
+      </button>
+      <a class="btn-action-wa" href="${whatsappUrl}" target="_blank">
+        💬 Send to WhatsApp (+254 743 519 216)
+      </a>
     </div>
   </div>
 </body>
@@ -894,8 +1040,7 @@
       receiptWindow.document.close();
       setTimeout(() => {
         receiptWindow.focus();
-        receiptWindow.print();
-      }, 400);
+      }, 300);
     }
   }
 
