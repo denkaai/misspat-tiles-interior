@@ -1489,6 +1489,81 @@
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
+    /* ==== MissPat AI Chatbot Styles ==== */
+    .misspat-chat-button {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #F5C542; /* brand gold */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: transform 0.2s ease;
+    }
+    .misspat-chat-button:hover { transform: scale(1.08); }
+    .misspat-chat-button img { width: 28px; height: 28px; }
+
+    .misspat-chat-modal {
+      position: fixed;
+      bottom: 90px; right: 24px;
+      width: 320px;
+      max-height: 70vh;
+      background: rgba(13, 34, 58, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .misspat-chat-modal.active { display: flex; }
+    .misspat-chat-header {
+      padding: 0.6rem 1rem;
+      background: #0A1B2F;
+      color: #F5C542;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .misspat-chat-body {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      overflow-y: auto;
+      color: #E2E8F0;
+    }
+    .misspat-chat-input {
+      display: flex;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .misspat-chat-input textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 0.6rem 0.8rem;
+      resize: none;
+      font-size: 0.9rem;
+    }
+    .misspat-chat-input button {
+      background: #F5C542;
+      border: none;
+      color: #061221;
+      padding: 0 1rem;
+      cursor: pointer;
+    }
+    .misspat-chat-message {
+      margin: 0.4rem 0;
+    }
+    .misspat-chat-message.bot { color: #F5C542; }
+    .misspat-chat-message.user { text-align: right; color: #fff; }
+
     /* Hover zoom badge on product card images */
     .product-image-wrap {
       cursor: pointer;
@@ -1782,7 +1857,8 @@
         <div class="hero-slide-container">
           <div class="hero-slide-text">
             <h2>Karuguru Junction's Tile & Sanitaryware Showroom</h2>
-            <p>Physical walk-in showroom stocking 50+ porcelain tile, wall tile, and vanity lines on Eastern Bypass, Ruiru Kamakis.</p>
+            <p class="hero-slogan">HOME IMPROVEMENT</p>
+<p>Physical walk-in showroom stocking 50+ porcelain tile, wall tile, and vanity lines on Eastern Bypass, Ruiru Kamakis.</p>
             <a href="#categories-grid" class="hero-cta-btn">Shop by Category ↓</a>
           </div>
           <div class="hero-image-frame">
@@ -1797,7 +1873,8 @@
         <div class="hero-slide-container">
           <div class="hero-slide-text">
             <h2>Large Format Terrazzo & Porcelain Slabs</h2>
-            <p>60×120cm and 80×80cm porcelain slabs available for immediate site delivery from our Kamakis warehouse.</p>
+            <p class="hero-slogan">HOME IMPROVEMENT</p>
+<p>60×120cm and 80×80cm porcelain slabs available for immediate site delivery from our Kamakis warehouse.</p>
             <a href="#inventory" onclick="filterCatalog('floortiles')" class="hero-cta-btn">Browse Floor Tiles →</a>
           </div>
           <div class="hero-image-frame">
@@ -3045,5 +3122,71 @@
       }
     }
   </script>
-</body>
+    <!-- MissPat AI Chatbot -->
+    <div class="misspat-chat-button" id="misspatChatBtn">
+      <img src="assets/images/misspat_ai_logo.jpg" alt="MissPat AI">
+    </div>
+    <div class="misspat-chat-modal" id="misspatChatModal">
+      <div class="misspat-chat-header">
+        <span>MissPat AI</span>
+        <button id="misspatChatClose" style="background:none; border:none; color:#F5C542; font-size:1.2rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="misspat-chat-body" id="misspatChatBody"></div>
+      <div class="misspat-chat-input">
+        <textarea id="misspatChatInput" rows="1" placeholder="Ask me anything…"></textarea>
+        <button id="misspatChatSend">Send</button>
+      </div>
+    </div>
+    <script>
+      // Initialize MissPatChatbot after DOM ready
+      document.addEventListener('DOMContentLoaded', function() {
+        class MissPatChatbot {
+          constructor() {
+            this.chatBtn = document.getElementById('misspatChatBtn');
+            this.modal = document.getElementById('misspatChatModal');
+            this.body = document.getElementById('misspatChatBody');
+            this.input = document.getElementById('misspatChatInput');
+            this.sendBtn = document.getElementById('misspatChatSend');
+            this.closeBtn = document.getElementById('misspatChatClose');
+            this.setupEvents();
+          }
+          setupEvents() {
+            this.chatBtn.addEventListener('click', () => this.toggleModal());
+            this.closeBtn.addEventListener('click', () => this.toggleModal());
+            this.sendBtn.addEventListener('click', () => this.sendMessage());
+            this.input.addEventListener('keypress', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.sendMessage(); } });
+          }
+          toggleModal() { this.modal.classList.toggle('active'); }
+          appendMessage(text, from) {
+            const msgEl = document.createElement('div');
+            msgEl.className = 'misspat-chat-message ' + (from === 'bot' ? 'bot' : 'user');
+            msgEl.textContent = text;
+            this.body.appendChild(msgEl);
+            this.body.scrollTop = this.body.scrollHeight;
+          }
+          async sendMessage() {
+            const message = this.input.value.trim();
+            if (!message) return;
+            this.appendMessage(message, 'user');
+            this.input.value = '';
+            this.appendMessage('...', 'bot');
+            try {
+              const resp = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+              });
+              const data = await resp.json();
+              // Replace loading placeholder
+              const placeholder = this.body.querySelector('.misspat-chat-message.bot:last-child');
+              if (placeholder) placeholder.textContent = data.reply || 'Sorry, I could not respond.';
+            } catch (err) {
+              const placeholder = this.body.querySelector('.misspat-chat-message.bot:last-child');
+              if (placeholder) placeholder.textContent = 'Error contacting AI service.';
+            }
+          }
+        }
+        window.misspatChatbot = new MissPatChatbot();
+      });
+    </script>
 </html>
