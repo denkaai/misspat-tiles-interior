@@ -386,6 +386,21 @@
           </tr>
         </table>
 
+        <!-- Official Receipt / Proforma Invoice Download Card -->
+        <div class="receipt-download-card" style="background:#081426; border:1px solid #D4A017; border-radius:10px; padding:1.25rem 1.5rem; margin:1.5rem 0; box-shadow:0 4px 20px rgba(0,0,0,0.25); text-align:center;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:0.6rem; color:#F5C542; font-size:1.1rem; font-weight:800; margin-bottom:0.35rem;">
+            <span>📄 Official MissPat Order Receipt &amp; Invoice</span>
+          </div>
+          <p style="color:#94A3B8; font-size:0.88rem; margin:0 0 1rem 0; line-height:1.5;">
+            Download or print your official itemized receipt complete with the authentic MissPat Tiles &amp; Interiors logo, M-Pesa merchant verification, and order reference.
+          </p>
+          <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+            <button type="button" id="downloadReceiptBtn" onclick="window.checkoutManager.downloadOfficialReceipt()" style="background:linear-gradient(135deg, #D4A017 0%, #F5C542 100%); color:#061221; font-weight:800; font-size:0.95rem; padding:0.85rem 1.75rem; border-radius:6px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem; box-shadow:0 4px 14px rgba(212, 160, 23, 0.4); transition:transform 0.2s ease;">
+              📥 Download / Print Receipt (PDF)
+            </button>
+          </div>
+        </div>
+
         <!-- WhatsApp Direct Order Action (As specifically requested by user) -->
         <div class="whatsapp-order-card">
           <div class="whatsapp-order-title">

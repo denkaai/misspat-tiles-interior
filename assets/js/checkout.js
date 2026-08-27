@@ -562,16 +562,340 @@
       return `https://wa.me/${PRIMARY_WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
-    copyText(text, btnElement) {
-      navigator.clipboard.writeText(text).then(() => {
-        const original = btnElement.innerHTML;
-        btnElement.innerHTML = '✓ Copied!';
-        btnElement.style.color = '#15803D';
-        setTimeout(() => {
-          btnElement.innerHTML = original;
-          btnElement.style.color = '';
-        }, 2000);
+    downloadOfficialReceipt() {
+      if (this.cart.length === 0) {
+        alert('No items in order to generate receipt.');
+        return;
+      }
+
+      const totals = this.calculateTotals();
+      const customerName = `${this.orderData.firstName || 'Valued'} ${this.orderData.lastName || 'Customer'}`.trim();
+      const today = new Date().toLocaleDateString('en-KE', { 
+        day: 'numeric', 
+        month: 'long', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
       });
+
+      const fulfillmentText = this.orderData.fulfillment === 'deliver' 
+        ? `Site Delivery to ${this.orderData.town || 'Nairobi/Kiambu'}${this.orderData.address ? ' (' + this.orderData.address + ')' : ''}`
+        : `Store Collection at Karuguru Junction Showroom (Eastern Bypass, Kamakis)`;
+
+      let paymentMethodName = 'Lipa na M-Pesa (Buy Goods / Paybill 247247)';
+      if (this.orderData.paymentMethod === 'card') paymentMethodName = 'Credit / Debit Card (Visa / Mastercard)';
+      if (this.orderData.paymentMethod === 'bank_transfer') paymentMethodName = 'Bank Wire Transfer (Co-operative Bank)';
+      if (this.orderData.paymentMethod === 'cash_deposit') paymentMethodName = 'Direct Bank Cash Deposit';
+
+      const receiptWindow = window.open('', '_blank');
+      if (!receiptWindow) {
+        alert('Please allow popups in your browser to download and print your official receipt.');
+        return;
+      }
+
+      receiptWindow.document.write(`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MissPat Official Order Receipt — ${this.orderRef}</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .receipt-container {
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 28px;
+      position: relative;
+    }
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #0B132B;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #CBD5E1;
+    }
+    .brand-info h1 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0B132B;
+      letter-spacing: -0.02em;
+    }
+    .brand-info h1 span {
+      color: #D4A017;
+    }
+    .brand-info p {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .receipt-meta {
+      text-align: right;
+    }
+    .receipt-badge {
+      display: inline-block;
+      background: #0B132B;
+      color: #F5C542;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .receipt-meta p {
+      font-size: 12px;
+      color: #334155;
+    }
+    .receipt-meta strong {
+      color: #0F172A;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .details-col h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+    .details-col p {
+      font-size: 12px;
+      color: #1E293B;
+      margin-bottom: 3px;
+    }
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    table.items-table th {
+      background: #0B132B;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    table.items-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 12px;
+    }
+    table.items-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    .summary-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 24px;
+    }
+    .summary-box {
+      width: 320px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .summary-row.total {
+      border-top: 2px solid #0B132B;
+      padding-top: 8px;
+      margin-top: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0B132B;
+    }
+    .summary-row.total span:last-child {
+      color: #D4A017;
+    }
+    .seal-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .seal-text {
+      font-size: 11px;
+      color: #64748B;
+      max-width: 480px;
+    }
+    .seal-stamp {
+      border: 2px dashed #D4A017;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0B132B;
+      text-transform: uppercase;
+      text-align: center;
+      background: rgba(212, 160, 23, 0.08);
+    }
+    .print-actions {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .btn-print {
+      background: linear-gradient(135deg, #D4A017 0%, #F5C542 100%);
+      color: #061221;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 24px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212,160,23,0.3);
+    }
+    @media print {
+      body { padding: 0; background: #FFF; }
+      .receipt-container { border: none; padding: 0; }
+      .print-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt-container">
+    <div class="receipt-header">
+      <div class="brand-block">
+        <img src="assets/images/site/logo.jpg" alt="MissPat Logo" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-info">
+          <h1>MissPat <span>Tiles & Interiors</span></h1>
+          <p>Karuguru Junction, Eastern Bypass, Ruiru Kamakis, Kiambu County, Kenya</p>
+          <p>Tel: +254 743 519 216 / +254 728 047 230 • Email: sales@misspat.co.ke</p>
+          <p>Official M-Pesa Buy Goods & Paybill: <strong>247247</strong></p>
+        </div>
+      </div>
+      <div class="receipt-meta">
+        <div class="receipt-badge">Official Order Receipt</div>
+        <p>Order Ref: <strong>${this.orderRef}</strong></p>
+        <p>Date: <strong>${today}</strong></p>
+        <p>Status: <strong style="color:#15803D;">Verified / Pending Dispatch</strong></p>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <div class="details-col">
+        <h3>Billed To (Customer Details)</h3>
+        <p><strong>Name:</strong> ${customerName}</p>
+        <p><strong>Phone:</strong> ${this.orderData.phone || 'N/A'}</p>
+        <p><strong>Email:</strong> ${this.orderData.email || 'N/A'}</p>
+        <p><strong>Account:</strong> ${this.orderData.purchasingType === 'business' ? 'Corporate / Site Account' : 'Retail Customer'}</p>
+      </div>
+      <div class="details-col">
+        <h3>Fulfillment & Payment</h3>
+        <p><strong>Method:</strong> ${fulfillmentText}</p>
+        <p><strong>Payment:</strong> ${paymentMethodName}</p>
+        <p><strong>Account / Ref:</strong> Acc: ${this.orderRef}</p>
+      </div>
+    </div>
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Item Description</th>
+          <th>Category / Spec</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th style="text-align:right;">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${this.cart.map((item, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${item.name}</strong></td>
+            <td>${item.category || item.specs || 'Tile & Sanitaryware'}</td>
+            <td>${item.qty} ${item.unit || 'pc'}</td>
+            <td>KES ${Number(item.price).toLocaleString()}</td>
+            <td style="text-align:right; font-weight:700;">KES ${(item.price * item.qty).toLocaleString()}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+
+    <div class="summary-section">
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Subtotal (Excl. VAT):</span>
+          <span>KES ${totals.vatExcl.toLocaleString()}.00</span>
+        </div>
+        <div class="summary-row">
+          <span>VAT (16% Inclusive):</span>
+          <span>KES ${totals.vatAmount.toLocaleString()}.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Est. Cargo Weight:</span>
+          <span>${totals.totalWeight} kg</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Order:</span>
+          <span>KES ${totals.finalTotal.toLocaleString()}.00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-footer">
+      <div class="seal-text">
+        <p><strong>Notice:</strong> Present this official receipt upon collection at Karuguru Junction showroom or to the site delivery team upon offloading. Unopened, undamaged tile boxes can be exchanged within 14 days with this receipt.</p>
+      </div>
+      <div class="seal-stamp">
+        ✓ MissPat Verified<br>Eastern Bypass
+      </div>
+    </div>
+
+    <div class="print-actions">
+      <button class="btn-print" onclick="window.print()">🖨️ Print or Save as PDF</button>
+    </div>
+  </div>
+</body>
+</html>
+      `);
+      receiptWindow.document.close();
+      setTimeout(() => {
+        receiptWindow.focus();
+        receiptWindow.print();
+      }, 400);
     }
   }
 
