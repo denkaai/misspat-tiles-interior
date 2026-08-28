@@ -34,6 +34,13 @@ body.checkout-body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+html {
+  overflow-x: hidden;
 }
 
 /* Header for Cart / Checkout */
@@ -1096,4 +1103,142 @@ body.checkout-body {
   color: var(--co-navy);
   font-weight: 700;
   text-decoration: none;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE — ANDROID PHONES (360–414px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .checkout-container {
+    padding: 0 0.5rem;
+    max-width: 100vw;
+  }
+
+  .checkout-header-nav {
+    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .brand-badge-box {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .checkout-brand-title {
+    font-size: 1rem;
+  }
+
+  .cart-category-bar {
+    padding: 0.5rem 0.75rem;
+    gap: 1rem;
+    font-size: 0.72rem;
+  }
+
+  .cart-title-banner {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* Cart item card: stack vertically on mobile */
+  .cart-item-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.85rem;
+  }
+
+  .cart-item-img {
+    width: 80px;
+    height: 70px;
+    align-self: center;
+  }
+
+  .cart-item-info {
+    min-width: 0;
+  }
+
+  .cart-item-title {
+    font-size: 0.85rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .cart-item-price-block {
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+
+  /* Stepper and subtotal in a row */
+  .cart-stepper {
+    align-self: flex-start;
+  }
+
+  .cart-stepper button {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+
+  .cart-stepper input {
+    width: 40px;
+    height: 36px;
+  }
+
+  .cart-item-subtotal-box {
+    text-align: left;
+    min-width: auto;
+  }
+
+  .cart-item-subtotal-val {
+    font-size: 0.9rem;
+  }
+
+  /* Order summary card */
+  .order-summary-card {
+    padding: 1rem;
+  }
+
+  .summary-title {
+    font-size: 1rem;
+  }
+
+  .btn-proceed {
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+  }
+
+  /* FAQ accordion */
+  .faq-header {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .faq-content {
+    padding: 0 0.85rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  /* Bottom actions */
+  .cart-bottom-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  /* Checkout steps */
+  .checkout-main-card {
+    padding: 1rem;
+  }
+
+  .checkout-step-title {
+    font-size: 1rem;
+  }
+
+  /* Footer */
+  .checkout-footer {
+    padding: 1rem 0.75rem;
+    font-size: 0.8rem;
+    word-break: break-word;
+  }
 }
